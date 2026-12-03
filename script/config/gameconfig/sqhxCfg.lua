@@ -1,0 +1,24 @@
+sqhxCfg={
+    cfg1={
+        sortid=231,
+        type=1,
+        --哪天有buff（读不到读最后一个配置）
+        buffday={1,1,1,0,0,0,0},
+        --每日开启信息（t:开启时间段。itemNum：掉落的物品数量（元素1：buffday的掉落数量，元素2：非buffday的掉落数量）buffNum：（元素1：buffday的掉落数量，元素2：非buffday的掉落数量）（物品+buff数量总数不可以超过10个，因为地图摆不下）
+        openList={
+            {t={{12,0},{14,0}},itemNum={10,10},buffNum={0,0}},
+            {t={{18,0},{20,0}},itemNum={9,10},buffNum={1,0}},
+        },
+    },
+    cfg2={
+        sortid=231,
+        type=1,
+        --哪天有buff（读不到读最后一个配置）
+        buffday={1,1,1,0,0,0,0},
+        --每日开启信息（t:开启时间段。itemNum：掉落的物品数量（元素1：buffday的掉落数量，元素2：非buffday的掉落数量）buffNum：（元素1：buffday的掉落数量，元素2：非buffday的掉落数量）（物品+buff数量总数不可以超过10个，因为地图摆不下）
+        openList={
+            {t={{12,0},{14,0}},itemNum={10,10},buffNum={0,0}},
+            {t={{18,0},{20,0}},itemNum={9,10},buffNum={1,0}},
+        },
+    },
+}

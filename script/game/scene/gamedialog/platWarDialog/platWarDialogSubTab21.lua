@@ -1,0 +1,732 @@
+platWarDialogSubTab21={}
+function platWarDialogSubTab21:new()
+	local nc={}
+	setmetatable(nc,self)
+	self.__index=self
+
+	self.layerNum=nil
+	self.parent=nil
+	self.bgLayer=nil
+	self.clayer=nil
+
+	self.maskSp=nil
+	self.cannotSaveLb=nil
+	self.touchArr={}
+    self.multTouch=false
+    self.touchEnable=nil
+    self.isMoved=false
+    self.temSp=nil
+
+    self.iconTab={}
+    self.tankSpTab={}
+    self.tankBgTab={}
+    self.numTab={}
+    self.descTab={}
+
+    self.fleetIndexTab={}
+    self.propertyIndexTab={}
+
+    self.headBgHeight=150
+    self.backBgHeight=G_VisibleSizeHeight-self.headBgHeight-235-80
+
+	return nc
+end
+
+function platWarDialogSubTab21:init(layerNum,parent)
+	CCSpriteFrameCache:sharedSpriteFrameCache():addSpriteFramesWithFile("boatImage/worldMap/richMineAndLandForm.plist")
+	self.layerNum=layerNum
+	self.parent=parent
+	self.bgLayer=CCLayer:create()
+	self:updateData()
+
+	CCTexture2D:setDefaultAlphaPixelFormat(kCCTexture2DPixelFormat_RGBA8888)
+    CCTexture2D:setPvrDefaultAlphaPixelFormat(kCCTexture2DPixelFormat_RGBA8888)
+    local jpgBgSp = CCSprite:create("public/platWar/platWar_troopIndex.jpg")
+    CCTexture2D:setDefaultAlphaPixelFormat(kCCTexture2DPixelFormat_RGBA4444)
+    CCTexture2D:setPvrDefaultAlphaPixelFormat(kCCTexture2DPixelFormat_RGBA4444)
+    jpgBgSp:setAnchorPoint(ccp(0.5, 1))
+    jpgBgSp:setPosition(G_VisibleSizeWidth / 2, G_VisibleSizeHeight - 155)
+    self.bgLayer:addChild(jpgBgSp, -1)
+
+	self:initHeadBg()
+	self:initBackBg()
+	self:initSaveBtn()
+
+	local function tmpFunc()
+    end
+    self.maskSp = LuaCCScale9Sprite:createWithSpriteFrameName("BlackAlphaBg.png",CCRect(10, 10, 1, 1),tmpFunc)
+    self.maskSp:setOpacity(255)
+    local size=CCSizeMake(G_VisibleSize.width,G_VisibleSizeHeight-215)
+    self.maskSp:setContentSize(size)
+    self.maskSp:setAnchorPoint(ccp(0.5,0))
+    self.maskSp:setPosition(ccp(G_VisibleSize.width/2,0))
+    self.maskSp:setIsSallow(true)
+    self.maskSp:setTouchPriority(-(self.layerNum-1)*20-5)
+    self.bgLayer:addChild(self.maskSp,8)
+
+    self.cannotSaveLb=GetTTFLabelWrap(getlocal("world_war_cannot_set_fleet2"),G_t4,CCSizeMake(self.maskSp:getContentSize().width-60,0),kCCTextAlignmentCenter,kCCVerticalTextAlignmentCenter)
+    self.cannotSaveLb:setAnchorPoint(ccp(0.5,0.5))
+    self.cannotSaveLb:setPosition(getCenterPoint(self.maskSp))
+    self.maskSp:addChild(self.cannotSaveLb,2)
+    self.cannotSaveLb:setColor(G_ColorYellowPro)
+
+    self:tick()
+
+	return self.bgLayer
+end
+
+function platWarDialogSubTab21:initHeadBg()
+	local headBgWidth=self.bgLayer:getContentSize().width-40
+
+	local function touch()
+	end
+	local capInSet = CCRect(65, 25, 1, 1);
+	local headBg=LuaCCScale9Sprite:createWithSpriteFrameName("CorpsLevel.png",capInSet,touch)
+	headBg:setContentSize(CCSizeMake(headBgWidth,self.headBgHeight))
+	headBg:ignoreAnchorPointForPosition(false)
+	headBg:setAnchorPoint(ccp(0.5,1))
+	headBg:setIsSallow(true)
+	headBg:setTouchPriority(-(self.layerNum-1)*20-1)
+	headBg:setPosition(ccp(self.bgLayer:getContentSize().width/2,self.bgLayer:getContentSize().height-210))
+	headBg:setOpacity(0)
+	self.bgLayer:addChild(headBg,1)
+
+	local fpX=30
+	local wSpace=25
+	local ySpace=40
+	for i=1,3 do
+		local icon
+		local arowRotation=150
+		local arrowSp=CCSprite:createWithSpriteFrameName("CheckPointArow.png")
+
+	    local iconBg=CCSprite:createWithSpriteFrameName("platWar_tactics_"..i..".png")
+		if i==1 then
+			iconBg:setPosition(ccp(fpX+wSpace*2,self.headBgHeight/2+ySpace))
+	        
+			arrowSp:setRotation(arowRotation)
+			arrowSp:setPosition(ccp(fpX+wSpace-6,self.headBgHeight/2+11))
+		elseif i==2 then
+			iconBg:setPosition(ccp(fpX+5,self.headBgHeight/2-ySpace))
+
+			arrowSp:setRotation(arowRotation+125)
+			arrowSp:setPosition(ccp(fpX+wSpace*3+15,self.headBgHeight/2))
+		elseif i==3 then
+			iconBg:setPosition(ccp(fpX+wSpace*4,self.headBgHeight/2-ySpace))
+
+			arrowSp:setRotation(arowRotation+240)
+			arrowSp:setPosition(ccp(fpX+wSpace*2-3,self.headBgHeight/2-ySpace-10))
+		end
+		-- arrowSp:setFlipX(true)
+		arrowSp:setScale(0.3)
+		headBg:addChild(arrowSp,1)
+		iconBg:setScale(0.85)
+		headBg:addChild(iconBg,2)
+
+		-- 添加背景按钮
+		local iconSp = CCSprite:createWithSpriteFrameName("platWar_tactics_bg.png")
+		iconSp:setPosition(getCenterPoint(iconBg))
+		iconSp:setScale(0.9)
+		iconBg:addChild(iconSp,-1)
+	end
+
+	local function showInfo()
+		if G_checkClickEnable()==false then
+            do
+                return
+            end
+        else
+            base.setWaitTime=G_getCurDeviceMillTime()
+        end
+		PlayEffect(audioCfg.mouseClick)
+		local tabStr = {}
+        for k = 1, 12 do
+            table.insert(tabStr, getlocal("platWar_fleetIndexInfo" .. k,{platWarVoApi:getPlatWarCfg("tankeTransRate")}))
+        end
+        tipShowSmallDialog:showStrInfo(self.layerNum + 1, true, true, nil, getlocal("ladder_help_subtitle_1_2"), tabStr, nil, G_t5)
+	end
+	local infoItem = GetButtonItem("new_info_btn.png","new_info_btn_down.png","new_info_btn_down.png",showInfo,11,nil,nil)
+	infoItem:setScale(0.9)
+	local infoBtn = CCMenu:createWithItem(infoItem)
+	infoBtn:setPosition(ccp(headBgWidth-40,self.headBgHeight/2))
+	infoBtn:setTouchPriority(-(self.layerNum-1)*20-6)
+	headBg:addChild(infoBtn,1)
+
+	local tabelLb=G_LabelTableView(CCSizeMake(headBgWidth-60-infoItem:getContentSize().width/2-fpX-wSpace*4-40,self.headBgHeight-20),getlocal("world_war_tactical_desc_1"),G_t5,kCCTextAlignmentLeft,G_ColorYellowPro)
+	tabelLb:setPosition(ccp(fpX+wSpace*4+40,10))
+	tabelLb:setAnchorPoint(ccp(0,0))
+	tabelLb:setTableViewTouchPriority(-(self.layerNum-1)*20-4)
+	tabelLb:setMaxDisToBottomOrTop(70)
+	headBg:addChild(tabelLb,2)
+end
+
+function platWarDialogSubTab21:initBackBg()
+	local backBgWidth=self.bgLayer:getContentSize().width-60
+	local topSpace=20
+	local bottomSpace=70
+	local lineHeight=self.backBgHeight-topSpace-bottomSpace
+
+	local desc2LbSiz = G_getLS(20, 16)
+	local function touch()
+	end
+	local capInSet = CCRect(130, 50, 1, 1);
+	local backBg=LuaCCScale9Sprite:createWithSpriteFrameName("BlackBg.png",CCRect(2,2,1,1),touch)
+	backBg:setContentSize(CCSizeMake(backBgWidth,self.backBgHeight))
+	backBg:ignoreAnchorPointForPosition(false)
+	backBg:setAnchorPoint(ccp(0,0))
+	backBg:setIsSallow(true)
+	backBg:setTouchPriority(-(self.layerNum-1)*20-1)
+	backBg:setPosition(ccp(30,25+60))
+	self.bgLayer:addChild(backBg,1)
+	self.backBg=backBg
+
+	backBgWidth=backBgWidth-10
+
+	local function nilFunc()
+    end
+	local lineSp1=LuaCCScale9Sprite:createWithSpriteFrameName("platWar_high_line.png",CCRect(1,36,1,1),nilFunc)
+    lineSp1:setContentSize(CCSizeMake(4,lineHeight))
+    lineSp1:setAnchorPoint(ccp(0.5,0.5))
+    lineSp1:setPosition(backBgWidth/3+5,lineHeight/2+bottomSpace)
+    backBg:addChild(lineSp1,2)
+    -- lineSp1:setRotation(90)
+    -- lineSp1:setScaleX(lineHeight/lineSp1:getContentSize().width)
+    -- lineSp1:setScaleY(9)
+
+    local lineSp2=LuaCCScale9Sprite:createWithSpriteFrameName("platWar_high_line.png",CCRect(1,36,1,1),nilFunc)
+    lineSp2:setContentSize(CCSizeMake(4,lineHeight))
+    lineSp2:setAnchorPoint(ccp(0.5,0.5))
+    lineSp2:setPosition(backBgWidth/3*2+5,lineHeight/2+bottomSpace)
+    backBg:addChild(lineSp2,2)
+    -- lineSp2:setRotation(90)
+    -- lineSp2:setScaleX(lineHeight/lineSp2:getContentSize().width)
+    -- lineSp2:setScaleY(9)
+
+    self.iconTab={}
+    self.tankSpTab={}
+    self.tankBgTab={}
+    self:updateProperty()
+    for i=1,3 do
+    	local posX=backBgWidth/6*(i*2-1)+5
+
+		local perY=7.5
+	    local skillTitle=getlocal("world_war_battle_num_"..i)
+	    local skillTitleLb=GetTTFLabel(skillTitle,25)
+		skillTitleLb:setAnchorPoint(ccp(0.5,0.5))
+		skillTitleLb:setPosition(ccp(posX,bottomSpace+lineHeight/8*perY))
+		backBg:addChild(skillTitleLb,2)
+		skillTitleLb:setColor(G_ColorYellowPro)
+
+	    perY=7
+	    local lineSprie =CCSprite:createWithSpriteFrameName("platWar_line_1.png")
+		lineSprie:setAnchorPoint(ccp(0.5,0.5))
+		lineSprie:setScaleX(backBgWidth/3/lineSprie:getContentSize().width)
+		lineSprie:setPosition(ccp(posX,bottomSpace+lineHeight/8*perY+17))
+		backBg:addChild(lineSprie,2)
+
+     	local function clickHandler()
+     		if self.tankSpTab and self.tankSpTab[i] then
+     			do return end
+     		end
+     		if self.parent and self.parent.switchSubTab then
+				self.parent:switchSubTab(i+1,false)
+			end
+     	end
+     	perY=2.8
+        local tSize=100
+	    local tankBg=LuaCCSprite:createWithSpriteFrameName("platWar_troopBg.png",clickHandler)
+	    tankBg:setScale(tSize/tankBg:getContentSize().width)
+	    -- tankBg:setPosition(ccp(posX,bottomSpace+lineHeight/2-tSize/2-10))
+	    tankBg:setPosition(ccp(posX,bottomSpace+lineHeight/8*perY))
+	    tankBg:setTouchPriority(-(self.layerNum-1)*20-2)
+		tankBg:setIsSallow(false)
+	    backBg:addChild(tankBg,2)
+	    table.insert(self.tankBgTab,tankBg)
+	    local addSp=CCSprite:createWithSpriteFrameName("ProduceTankIconMore.png")
+		addSp:setPosition(getCenterPoint(tankBg))
+		tankBg:addChild(addSp)
+		--addSp:setScale(1)
+
+	    local tankId=tankVoApi:getTankIdByIndex(i,self.fleetIndexTab,i+G_troopType_platWarTroop1-1)
+	    -- print("tankId",tankId)
+	    if tankId then
+	    	local tid=(tonumber(tankId) or tonumber(RemoveFirstChar(tankId)))
+	    	if tid and tankCfg[tid] then
+	    		local tankSp=LuaCCSprite:createWithSpriteFrameName(tankCfg[tid].icon,nilFunc)
+	    		tankSp:setTouchPriority(-(self.layerNum-1)*20-3)
+				tankSp:setIsSallow(false)
+	    		tankSp:setScale(tankBg:getContentSize().width/tankSp:getContentSize().width)
+	    		tankSp:setPosition(getCenterPoint(tankBg))
+	    		tankBg:addChild(tankSp,2)
+	    		self.tankSpTab[i]=tankSp
+	    	end
+	    end
+
+        local numSp =LuaCCScale9Sprite:createWithSpriteFrameName("NumBg.png",CCRect(17, 17, 1, 1),nilFunc)
+        numSp:setPosition(ccp(tankBg:getContentSize().width/2,5))
+        tankBg:addChild(numSp,4)
+        local numLb=GetTTFLabel(i,20)
+		numLb:setAnchorPoint(ccp(0.5,0.5))
+		numLb:setPosition(getCenterPoint(numSp))
+		numSp:addChild(numLb,1)
+        numLb:setColor(G_ColorWhite)
+		table.insert(self.numTab,numLb)
+
+		perY=0.95
+	    local landType=platWarVoApi:getFleetLandType(i)
+	    local teSp
+	    local teName
+	    if landType and landType~=0 then
+	    	teSp=CCSprite:createWithSpriteFrameName("world_ground_"..landType..".png")
+	    	teName=getlocal("world_ground_name_"..landType)
+	    else
+	    	teSp=CCSprite:createWithSpriteFrameName("platWar_landTypeUnKnown.png")
+	    	teName=getlocal("world_war_landType_unknow")
+	    end
+	    -- teSp:setPosition(ccp(posX,bottomSpace+lineHeight/2-tSize-10-teSp:getContentSize().height/2-15))
+	    teSp:setPosition(ccp(posX,bottomSpace+lineHeight/8*perY))
+	    -- if G_isIphone5()==true then
+	    -- 	teSp:setPosition(ccp(posX,bottomSpace+lineHeight/4))
+	    -- end
+	    backBg:addChild(teSp,2)
+
+	    perY=0.20
+	    local teNameLb=GetTTFLabel(teName,18)
+		teNameLb:setAnchorPoint(ccp(0.5,0.5))
+		teNameLb:setPosition(ccp(posX,bottomSpace+lineHeight/8*perY))
+		backBg:addChild(teNameLb,2)
+		teNameLb:setColor(G_ColorYellowPro)
+    end
+
+    local descBg = LuaCCScale9Sprite:createWithSpriteFrameName("BlackAlphaBg.png",CCRect(10,10,1,1),nilFunc)
+	descBg:setContentSize(CCSizeMake(backBgWidth,50))
+	descBg:setAnchorPoint(ccp(0.5,0))
+	descBg:setOpacity(100)
+	descBg:setPosition(ccp(backBgWidth/2+4,16))
+	backBg:addChild(descBg)
+
+    local desc2=getlocal("world_war_tactical_desc_2")
+    local desc2Lb=GetTTFLabelWrap(desc2,desc2LbSiz,CCSizeMake(550,0),kCCTextAlignmentCenter,kCCVerticalTextAlignmentCenter)
+	desc2Lb:setAnchorPoint(ccp(0.5,0.5))
+	desc2Lb:setPosition(ccp(backBgWidth/2,40))
+	backBg:addChild(desc2Lb,2)
+	desc2Lb:setColor(G_ColorYellowPro)
+
+	self.clayer=CCLayer:create()
+	-- self.clayer:setContentSize(CCSizeMake(backBgWidth,self.backBgHeight))
+    self.clayer:setPosition(ccp(0,0))
+	self.bgLayer:addChild(self.clayer,8)
+    self.clayer:setTouchEnabled(true)
+    local function tmpHandler(...)
+    	return self:touchEvent(...)
+    end
+	self.clayer:registerScriptTouchHandler(tmpHandler,false,-(self.layerNum-1)*20-4,false)
+	self.touchEnable=true
+end
+
+function platWarDialogSubTab21:touchEvent(fn,x,y,touch)
+    if fn=="began" then
+        if self.touchEnable==false then
+            return 0
+        end
+        self.isMoved=false
+        self.touchArr[touch]=touch
+
+        if SizeOfTable(self.touchArr)>1 then
+            -- self.multTouch=true
+
+            if self.temSp then
+	        	self.temSp:removeFromParentAndCleanup(true)
+	        	self.temSp=nil
+	        end
+        else
+            -- self.multTouch=false
+
+            local curPos=CCDirector:sharedDirector():convertToGL(touch:getLocationInView())
+            self.index=0
+            self.selectType=0
+            local bx,by=self.backBg:getPosition()
+            for k,v in pairs(self.iconTab) do
+            	local ix,iy=v:getPosition()
+            	local cx,cy=ix+bx,iy+by
+            	local w,h=v:getContentSize().width/2,v:getContentSize().height/2
+            	if curPos.x>=cx-w and curPos.x<=cx+w and curPos.y>=cy-h and curPos.y<=cy+h then
+	            	self.index=k
+	            	self.selectType=1
+	            end
+            end
+            local tSize=100
+            if self.tankBgTab then
+	            for k,v in pairs(self.tankBgTab) do
+	            	if self.tankSpTab and self.tankSpTab[k] then
+		            	local ix,iy=v:getPosition()
+		            	local cx,cy=ix+bx,iy+by
+		            	local w,h=tSize/2,tSize/2
+		            	if curPos.x>=cx-w and curPos.x<=cx+w and curPos.y>=cy-h and curPos.y<=cy+h then
+			            	self.index=k
+			            	self.selectType=2
+			            end
+			        end
+	            end
+	        end
+            if self.index>0 and self.selectType>0 and self.temSp==nil then
+            	if self.selectType==1 then
+            		local idx=self.propertyIndexTab[self.index]
+				    local icon=CCSprite:createWithSpriteFrameName("platWar_tactics_"..idx..".png")
+				    self.temSp=CCSprite:createWithSpriteFrameName("platWar_tactics_bg.png")
+				    icon:setPosition(getCenterPoint(self.temSp))
+				    self.temSp:addChild(icon,2)
+				    self.temSp:setScale(0.9)
+				else
+					if self.tankSpTab and self.tankSpTab[self.index] then
+						local tankId=tankVoApi:getTankIdByIndex(self.index,self.fleetIndexTab,self.index+G_troopType_platWarTroop1-1)
+					    if tankId then
+					    	local tid=(tonumber(tankId) or tonumber(RemoveFirstChar(tankId)))
+							if tid and tankCfg[tid] then
+								self.temSp=CCSprite:createWithSpriteFrameName(tankCfg[tid].icon)
+								self.temSp:setScale(tSize/self.temSp:getContentSize().width)
+							end
+						end
+					end
+				end
+			    if self.temSp then
+				    self.temSp:setAnchorPoint(ccp(0.5,0.5))
+				    self.temSp:setPosition(curPos)
+				    self.temSp:setOpacity(150)
+				    self.clayer:addChild(self.temSp,2)
+				    -- self.bgLayer:addChild(self.temSp,2)
+				    self.touch=touch
+
+				    -- self.iconTab[self.index]:setVisible(false)
+				end
+	        end
+        end
+
+        return 1
+    elseif fn=="moved" then
+        if self.touchEnable==false then
+            do
+            	return
+            end
+        end
+        self.isMoved=true
+        -- if self.multTouch==true then --双点触摸
+
+        -- else --单点触摸
+        if self.touch and self.touch==touch then
+            local curPos=CCDirector:sharedDirector():convertToGL(touch:getLocationInView())
+            -- print("curPos--x,y:",curPos.x,curPos.y)
+            if self.temSp then
+			    self.temSp:setPosition(curPos)
+            end
+        end
+    elseif fn=="ended" then
+        if self.touchEnable==false then
+            do
+                return
+            end
+        end
+        if self.touch and self.touch==touch then
+	        if self.temSp then
+	        	self.temSp:removeFromParentAndCleanup(true)
+	        	self.temSp=nil
+	        end
+
+	        local curPos=CCDirector:sharedDirector():convertToGL(touch:getLocationInView())
+            local targetIndex=0
+            local bx,by=self.backBg:getPosition()
+            if self.selectType and self.selectType==1 then
+	            for k,v in pairs(self.iconTab) do
+	            	-- v:setVisible(true)
+	            	local ix,iy=v:getPosition()
+	            	local cx,cy=ix+bx,iy+by
+	            	local w,h=v:getContentSize().width/2,v:getContentSize().height/2
+	            	if curPos.x>=cx-w and curPos.x<=cx+w and curPos.y>=cy-h and curPos.y<=cy+h then
+		            	targetIndex=k
+		            end
+	            end
+	        elseif self.selectType and self.selectType==2 then
+	        	local tSize=100
+	        	if self.tankBgTab then
+		            for k,v in pairs(self.tankBgTab) do
+		            	local ix,iy=v:getPosition()
+		            	local cx,cy=ix+bx,iy+by
+		            	local w,h=tSize/2,tSize/2
+		            	if curPos.x>=cx-w and curPos.x<=cx+w and curPos.y>=cy-h and curPos.y<=cy+h then
+			            	targetIndex=k
+			            end
+		            end
+		        end
+	        end
+            if targetIndex>0 and self.index and self.index>0 and targetIndex~=self.index then
+            	if self.selectType and self.selectType==1 then
+            		platWarVoApi:setPropertyIndex(self.index,targetIndex,self.propertyIndexTab)
+	            	self:updateProperty()
+	            elseif self.selectType and self.selectType==2 then
+	            	tankVoApi:setPlatWarFleetIndex(self.index,targetIndex,self.fleetIndexTab)
+	            	self:refresh()
+	            end
+            end
+	    end
+    	if self.touchArr[touch]~=nil then
+           self.touchArr[touch]=nil
+       	end
+    else
+        self.touchArr=nil
+        self.touchArr={}
+    end
+end
+
+-- function platWarDialogSubTab21:initTableView()
+-- 	local function callBack(...)
+-- 		-- return self:eventHandler3(...)
+-- 	end
+-- 	local hd= LuaEventHandler:createHandler(callBack)
+-- 	self.tv=LuaCCTableView:createWithEventHandler(hd,CCSizeMake(G_VisibleSizeWidth-50,G_VisibleSizeHeight-260),nil)
+-- 	-- self.tv:setTableViewTouchPriority(-(self.layerNum-1)*20-3)
+-- 	-- self.tv:setPosition(25,50)
+-- 	-- self.bgLayer:addChild(self.tv,1)
+-- 	-- self.tv:setMaxDisToBottomOrTop(100)
+
+-- end
+
+
+function platWarDialogSubTab21:updateData()
+    self.fleetIndexTab=G_clone(tankVoApi:getPlatWarFleetIndexTb())
+    self.propertyIndexTab=G_clone(platWarVoApi:getPropertyIndexTab())
+end
+
+function platWarDialogSubTab21:updateProperty()
+	local backBgWidth=self.bgLayer:getContentSize().width-60
+	local topSpace=20
+	local bottomSpace=70
+	local lineHeight=self.backBgHeight-topSpace-bottomSpace
+	
+	if self.iconTab==nil then
+		self.iconTab={}
+	else
+		for k,v in pairs(self.iconTab) do
+			local sp=tolua.cast(v,"CCSprite")
+			sp:removeFromParentAndCleanup(true)
+			sp=nil
+			self.iconTab[k]=nil
+		end
+		self.iconTab={}
+	end
+	if self.descTab==nil then
+		self.descTab={}
+	end
+	for i=1,3 do
+		local posX=backBgWidth/6*(i*2-1)+5*(2-i)
+
+		local perY=6.1
+		-- local idx=platWarVoApi:getPropertyIndex(i)
+		local idx=self.propertyIndexTab[i]
+		local icon=CCSprite:createWithSpriteFrameName("platWar_tactics_"..idx..".png")
+	    local iconBg=CCSprite:createWithSpriteFrameName("platWar_tactics_bg.png")
+	    iconBg:setScale(0.9)
+	    iconBg:setPosition(ccp(posX,lineHeight/8*perY+bottomSpace))
+	    icon:setPosition(getCenterPoint(iconBg))
+	    iconBg:addChild(icon,2)
+	    self.backBg:addChild(iconBg,2)
+	    table.insert(self.iconTab,iconBg)
+
+	    perY=4.6
+		if self.descTab[i]==nil then
+			self.descTab[i]={}
+		else
+			for k,v in pairs(self.descTab[i]) do
+				local lb=tolua.cast(v,"CCLabelTTF")
+				lb:removeFromParentAndCleanup(true)
+				lb=nil
+				self.descTab[i]=nil
+				self.descTab[i]={}
+			end
+		end
+		local skillName=getlocal("world_war_tactical_property_"..idx)
+	    local skillNameLb=GetTTFLabel(skillName,20)
+		skillNameLb:setAnchorPoint(ccp(0.5,0.5))
+		skillNameLb:setPosition(ccp(posX,lineHeight/8*perY+bottomSpace+25))
+		self.backBg:addChild(skillNameLb,2)
+		skillNameLb:setColor(G_ColorYellowPro)
+		table.insert(self.descTab[i],skillNameLb)
+
+		local attCfg=platWarCfg.strategyAtt[idx]
+		local indx=0
+		local strSize2 = 20
+		if G_getCurChoseLanguage() =="ru" then
+			strSize2 =16
+		end
+		for k,v in pairs(attCfg[1]) do
+			local propStr=G_getPropertyStr(k)
+			local addStr="+"..v.."%"
+			local propStrLb=GetTTFLabel(propStr,strSize2)
+			local addStrLb=GetTTFLabel(addStr,strSize2)
+			addStrLb:setColor(G_ColorGreen)
+			local totalWidth=propStrLb:getContentSize().width+addStrLb:getContentSize().width
+			propStrLb:setPosition(ccp(posX-totalWidth/2+propStrLb:getContentSize().width/2,lineHeight/8*perY+bottomSpace-25*indx))
+			addStrLb:setPosition(ccp(posX+totalWidth/2-addStrLb:getContentSize().width/2,lineHeight/8*perY+bottomSpace-25*indx))
+			self.backBg:addChild(propStrLb,2)
+			self.backBg:addChild(addStrLb,2)
+			table.insert(self.descTab[i],propStrLb)
+			table.insert(self.descTab[i],addStrLb)
+			indx=indx+1
+		end
+	end
+end
+
+function platWarDialogSubTab21:refresh()
+	if self.tankBgTab and SizeOfTable(self.tankBgTab)>0 then
+		for k,v in pairs(self.tankBgTab) do
+			local bg=tolua.cast(v,"CCSprite")
+			if self.tankSpTab and self.tankSpTab[k] then
+				local sp=tolua.cast(self.tankSpTab[k],"CCSprite")
+				sp:removeFromParentAndCleanup(true)
+				self.tankSpTab[k]=nil
+			end
+		    local tankId=tankVoApi:getTankIdByIndex(k,self.fleetIndexTab,k+G_troopType_platWarTroop1-1)
+		    if tankId then
+		    	local tid=(tonumber(tankId) or tonumber(RemoveFirstChar(tankId)))
+		    	if tid and tankCfg[tid] then
+		    		local tankSp=CCSprite:createWithSpriteFrameName(tankCfg[tid].icon)
+		    		tankSp:setScale(bg:getContentSize().width/tankSp:getContentSize().width)
+		    		tankSp:setPosition(getCenterPoint(bg))
+		    		bg:addChild(tankSp,2)
+		    		self.tankSpTab[k]=tankSp
+		    	end
+		    end
+
+		    if self.numTab and self.numTab[k] then
+		    	local index=self.fleetIndexTab[k]
+		    	local lb=tolua.cast(self.numTab[k],"CCLabelTTF")
+		    	lb:setString(index)
+		    end
+		end
+	end
+end
+
+function platWarDialogSubTab21:initSaveBtn()
+	local function save()
+		if G_checkClickEnable()==false then
+            do
+                return
+            end
+        else
+            base.setWaitTime=G_getCurDeviceMillTime()
+        end
+		PlayEffect(audioCfg.mouseClick)
+
+		if tankVoApi:platWarIsSetFleet()==false then
+			local function onConfirm()
+				if self.parent and self.parent.switchSubTab then
+					self.parent:switchSubTab(2,false)
+				end
+			end
+			smallDialog:showSureAndCancle("PanelHeaderPopup.png",CCSizeMake(550,400),CCRect(0, 0, 400, 350),CCRect(168, 86, 10, 10),onConfirm,getlocal("dialog_title_prompt"),getlocal("world_war_cannot_set_tactical"),nil,self.layerNum+1)
+			do return end
+		end
+
+    	local function setstrategyCallback(fn,data)
+            local ret,sData=base:checkServerData(data)
+            if ret==true then
+            	tankVoApi:setPlatWarFleetIndexTb(self.fleetIndexTab)
+            	platWarVoApi:setPropertyIndexTab(self.propertyIndexTab)
+            	if sData.ts then
+	            	platWarVoApi:setLastSetStrategyTime(tonumber(sData.ts))
+	            end
+	            self:tick()
+
+            	smallDialog:showTipsDialog("PanelPopup.png",CCSizeMake(500,400),CCRect(0, 0, 400, 350),CCRect(168, 86, 10, 10),getlocal("save_success"),28)
+            end
+        end
+    	local line=self.fleetIndexTab
+    	local strategy=self.propertyIndexTab
+        socketHelper:platWarSetstrategy(line,strategy,setstrategyCallback)
+    end
+    self.saveBtn=GetButtonItem("eliteShip_goldBtn.png","eliteShip_goldBtnDown.png","eliteShip_goldBtnDown.png",save,nil,getlocal("arena_save"),G_getLS(20, 16))
+    local saveMenu=CCMenu:createWithItem(self.saveBtn)
+    saveMenu:setPosition(ccp(520,40))
+    saveMenu:setTouchPriority((-(self.layerNum-1)*20-6))
+    self.bgLayer:addChild(saveMenu,3)
+
+    local saveTimeStr=getlocal(getlocal("platWar_setTroopDesc"))
+    -- saveTimeStr="啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊"
+    self.saveTimeLb=GetTTFLabelWrap(saveTimeStr,G_getLS(20, 16),CCSizeMake(self.bgLayer:getContentSize().width-240,0),kCCTextAlignmentLeft,kCCVerticalTextAlignmentCenter)
+    self.saveTimeLb:setAnchorPoint(ccp(0,0.5))
+    self.saveTimeLb:setPosition(ccp(50,40))
+    self.bgLayer:addChild(self.saveTimeLb,3)
+
+	self:tick()
+end
+
+function platWarDialogSubTab21:tick()
+	if self then
+		local setFleetStatus=platWarVoApi:getSetFleetStatus()
+        if setFleetStatus and setFleetStatus>=0 then
+            if setFleetStatus==0 then
+                if self.maskSp then
+                    self.maskSp:setPosition(ccp(10000,0))
+                end
+            else
+                if self.maskSp then
+                    self.maskSp:setPosition(ccp(G_VisibleSize.width/2,0))
+                end
+
+                if self.cannotSaveLb then
+                	self.cannotSaveLb:setString(getlocal("world_war_cannot_set_fleet"..setFleetStatus))
+                end
+            end
+        end
+
+    	local lastTime=platWarVoApi:getLastSetStrategyTime() or 0
+        local leftTime=platWarCfg.settingTroopsLimit-(base.serverTime-lastTime)
+        if leftTime>0 then
+            if self.saveBtn and self.saveBtn:isEnabled()==true then
+                self.saveBtn:setEnabled(false)
+            end
+            if self.saveTimeLb then
+                self.saveTimeLb:setVisible(true)
+                self.saveTimeLb:setString(getlocal("world_war_save_left_time",{GetTimeForItemStr(leftTime)}))
+            end
+        else
+        	if self.saveBtn and self.saveBtn:isEnabled()==false then
+                self.saveBtn:setEnabled(true)
+            end
+            if self.saveTimeLb then
+            	self.saveTimeLb:setString(getlocal("platWar_setTroopDesc"))
+            end
+        end
+    end
+end
+
+function platWarDialogSubTab21:dispose()
+	self.fleetIndexTab={}
+    self.propertyIndexTab={}
+
+    self.maskSp=nil
+	self.cannotSaveLb=nil
+	self.touchArr={}
+    self.multTouch=false
+    self.touchEnable=nil
+    self.isMoved=false
+    self.temSp=nil
+
+    self.iconTab={}
+    self.tankSpTab={}
+    self.tankBgTab={}
+    self.numTab={}
+    self.descTab={}
+
+	-- base:removeFromNeedRefresh(self)
+	if self.clayer then
+		self.clayer:removeFromParentAndCleanup(true)
+	end
+	self.clayer=nil
+	if self.bgLayer then
+		self.bgLayer:removeFromParentAndCleanup(true)
+	end
+	self.tv=nil
+	self.layerNum=nil
+	self.bgLayer=nil
+	CCSpriteFrameCache:sharedSpriteFrameCache():removeSpriteFramesFromFile("boatImage/worldMap/richMineAndLandForm.plist")
+    CCTextureCache:sharedTextureCache():removeTextureForKey("boatImage/worldMap/richMineAndLandForm.png")
+end

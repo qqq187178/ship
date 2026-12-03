@@ -1,0 +1,21 @@
+vipDailyRewardCfg={
+    -----index=排序，vip=对应vip，limit=每天可领取次数，price=前端显示礼包价格，r/sr=礼包奖励内容
+    {index=1,vip=0,limit=1,price=50,r={am={{exp=1000,index=1}}},},
+    {index=2,vip=1,limit=1,price=80,r={p={{p19=3,index=1}},am={{exp=1000,index=2}}},},
+    {index=3,vip=2,limit=1,price=120,r={p={{p5191=1,index=1},{p19=2,index=2}},am={{exp=1200,index=3}}},},
+    {index=4,vip=3,limit=1,price=180,r={p={{p5191=1,index=1},{p4201=10,index=2},{p19=2,index=3}},am={{exp=1500,index=4}}},},
+    {index=5,vip=4,limit=1,price=220,r={p={{p5191=1,index=1},{p4201=10,index=2},{p19=3,index=3}},am={{exp=2000,index=4}}},},
+    {index=6,vip=5,limit=1,price=260,r={p={{p5191=2,index=1},{p4201=12,index=2},{p19=3,index=3}},am={{exp=2000,index=4}}},},
+    {index=7,vip=6,limit=1,price=310,r={p={{p5192=1,index=1},{p4201=12,index=2},{p19=3,index=3}},am={{exp=2500,index=4}}},},
+    {index=8,vip=7,limit=1,price=350,r={p={{p5192=1,index=1},{p4201=15,index=2},{p19=3,index=3}},am={{exp=3000,index=4}}},},
+    {index=9,vip=8,limit=1,price=390,r={p={{p5192=1,index=1},{p4201=15,index=2},{p19=5,index=3}},am={{exp=3500,index=4}}},},
+    {index=10,vip=9,limit=1,price=510,r={p={{p5192=2,index=1},{p5293=1,index=2},{p4201=15,index=3},{p19=5,index=4}},am={{exp=3500,index=5}}},},
+    {index=11,vip=10,limit=1,price=560,r={p={{p5192=2,index=1},{p5293=3,index=2},{p4201=15,index=3},{p19=5,index=4}},am={{exp=4000,index=5}}},},
+    {index=12,vip=11,limit=1,price=620,r={p={{p5192=2,index=1},{p5293=5,index=2},{p4201=15,index=3},{p19=5,index=4}},am={{exp=4500,index=5}}},},
+    {index=13,vip=12,limit=1,price=700,r={p={{p5192=2,index=1},{p5293=6,index=2},{p4201=15,index=3},{p19=10,index=4}},am={{exp=5000,index=5}}},},
+    {index=14,vip=13,limit=1,price=750,r={p={{p5192=2,index=1},{p5293=8,index=2},{p4201=20,index=3},{p19=10,index=4}},am={{exp=5000,index=5}}},},
+    {index=15,vip=14,limit=1,price=1090,r={p={{p5192=2,index=2},{p5293=10,index=3},{p4201=20,index=4},{p19=10,index=5}},minister={{p4=1,index=1}},am={{exp=5000,index=6}}},},
+    {index=16,vip=15,limit=1,price=1190,r={p={{p5192=2,index=2},{p5293=12,index=3},{p4201=20,index=4},{p19=12,index=5}},minister={{p4=1,index=1}},am={{exp=6000,index=6}}},},
+    {index=17,vip=16,limit=1,price=1120,r={p={{p5192=3,index=2},{p5293=14,index=3},{p6961=1,index=4},{p8282=10,index=5},{p4201=20,index=6}},minister={{p4=1,index=1}}},},
+    {index=18,vip=17,limit=1,price=1170,r={p={{p5192=3,index=2},{p5293=16,index=3},{p6961=1,index=4},{p8282=12,index=5},{p4201=20,index=6}},minister={{p4=1,index=1}}},},
+}

@@ -1,0 +1,20 @@
+aiyfCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        sortId=300,
+        --前端外观版本（目前只有1个外观）
+        version=1,
+        --等级开关
+        levelLimit=60,
+        --每档奖励需要充值钻石数（0表示免费领取）
+        needRecharge={0,300,900,1900,3400,8400,15000,25000},
+        --任务奖励（活动期间任务不重置）：index=排序，type=任务类型（sa=生产AI部队x次（领取奖励x次），as=AI部队升级x次，az=携带AI部队参与世界地图战斗x次，xf=累计消费钻石数），value=任务参数，counts=每个任务总计奖励档数（包括免费奖励），needRecharge=每档奖励需要充值钻石数（0表示免费领取），r=每档奖励内容
+        taskRewardList={
+            {index=1,type="sa",value1=15,counts=8,needRecharge={0,300,900,1900,3400,8400,15000,25000},r={{p={{p5950=3,index=1}}},{at={{p1=12,index=1}}},{p={{p5934=4,index=1}}},{at={{p1=40,index=1}}},{p={{p5934=8,index=1}}},{at={{p1=200,index=1}}},{at={{p2=25,index=1}}},{p={{p5951=12,index=1}}}}},
+            {index=2,type="as",value1=5,counts=8,needRecharge={0,300,900,1900,3400,8400,15000,25000},r={{at={{exp=3000,index=1}}},{at={{p1=10,index=1}}},{at={{p2=2,index=1}}},{at={{exp=7500,index=1}}},{at={{p1=45,index=1}}},{at={{p2=15,index=1}}},{at={{exp=45000,index=1}}},{at={{p1=300,index=1}}}}},
+            {index=3,type="az",value1=10,counts=8,needRecharge={0,300,900,1900,3400,8400,15000,25000},r={{at={{exp=2000,index=1}}},{p={{p5934=1,index=1}}},{at={{exp=3000,index=1}}},{p={{p5934=1,index=1}}},{at={{exp=7500,index=1}}},{p={{p5934=12,index=1}}},{at={{exp=30000,index=1}}},{at={{p1=200,index=1}}}}},
+            {index=4,type="xf",value1=5000,counts=8,needRecharge={0,300,900,1900,3400,8400,15000,25000},r={{at={{p2=20,index=1}}},{p={{p5950=10,index=1}}},{at={{p3=2,index=1}}},{p={{p5950=15,index=1}}},{at={{p2=15,index=1}}},{p={{p5952=20,index=1}}},{at={{p3=28,index=1}}},{at={{p2=180,index=1}}}}},
+        },
+    },
+}

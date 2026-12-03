@@ -1,0 +1,381 @@
+
+-- function acHglxDialog:initMap(cell)
+--     self.touchArr={}
+--     self.touchEnable=true
+--     self.startPos=ccp(100,100)
+--     self.curPos=ccp(0,0)
+--     self.addPos=ccp(0,0)
+--     self.jzPos=ccp(0,0)
+--     self.maxScale=1
+--     self.mapW=10000
+--     self.mapH=10000
+--     self.cellWH=100
+--     self.curScale=1
+--     self.showRect={}
+--     self.minScale=0.5--math.ceil(math.max(self.bkgW/self.mapW, self.bkgH/self.mapH)*10)/10
+
+--     self.minCellWH=self.cellWH*self.minScale
+--     self.wNum=math.ceil(self.bkgW/self.minCellWH)+5
+--     self.hNum=math.ceil(self.bkgH/self.minCellWH)+5
+
+--     local function tmpHandler(...)
+--        return self:touchEvent(...)
+--     end
+--     self.mapSp=CCLayer:create()
+--     self.mapSp:registerScriptTouchHandler(tmpHandler,false,(-(self.layerNum - 1) * 20 - 2),false)
+--     self.mapSp:setTouchEnabled(true)
+--     self.mapSp:setAnchorPoint(ccp(0,0))
+--     self.mapSp:setBSwallowsTouches(false)
+--     cell:addChild(self.mapSp)
+
+--     -- CCSpriteFrameCache:sharedSpriteFrameCache():addSpriteFramesWithFile("boatImage/pressedPkg/accessoryImageNew.plist")
+--     -- self.sceneSp = CCSpriteBatchNode:create("boatImage/pressedPkg/accessoryImageNew.pvr.ccz")
+--     spriteController:addPlist("boatImage/pressedPkg/accessoryImageNew.plist")
+--     spriteController:addTexture("boatImage/pressedPkg/accessoryImageNew.pvr.ccz")
+--     local cityTexture=spriteController:getTexture("boatImage/pressedPkg/accessoryImageNew.pvr.ccz")
+--     cityTexture:setAliasTexParameters()
+--     self.sceneSp=CCSpriteBatchNode:createWithTexture(cityTexture,25)
+--     self.sceneSp:setAnchorPoint(ccp(0,0))
+--     self.sceneSp:setPosition(ccp(0,0))
+--     self.mapSp:addChild(self.sceneSp)
+
+--     self.sceneSp2=CCLayer:create()
+--     self.sceneSp2:setAnchorPoint(ccp(0,0))
+--     self.sceneSp2:setPosition(ccp(0,0))
+--     self.mapSp:setTouchEnabled(true)
+--     self.mapSp:addChild(self.sceneSp2)
+
+--     self:createMap()
+-- end
+
+-- function acHglxDialog:createMap()
+--     local function chapterHandler(a,b,tag)
+--         print(tag)
+--     end
+--     self.mapAreaTb={}
+--     for wNum=1,self.wNum do
+--         self.mapAreaTb[wNum]={}
+--         for hNum=1,self.hNum do
+--             local posTb=ccp((wNum-1)*self.cellWH, (hNum-1)*self.cellWH)
+--             local areaSp=G_addSp(self.sceneSp, posTb, "accessoryIconBg_3.png", {anchorCcp=ccp(0,0), layerNum=self.layerNum, touchNum=1, callFun=chapterHandler, tag=k, scale=self.cellWH/100})
+--             local centerPos=ccp(posTb.x+self.cellWH*0.5, posTb.y+self.cellWH*0.5)
+--             local areaLb=G_addLb(self.sceneSp2, centerPos, wNum..","..hNum, 25, {anchorCcp=ccp(0.5,0.5)})
+--             self.mapAreaTb[wNum][hNum]={xid=wNum, yid=hNum, posTb=posTb, areaSp=areaSp, areaLb=areaLb}
+--         end
+--     end
+
+--     local areaSp=G_addSp(self.mapSp, ccp(0,0), "blueBg.png", {anchorCcp=ccp(0,0), layerNum=self.layerNum, touchNum=1, callFun=chapterHandler, tag=k, scale=self.cellWH/100})
+-- end
+
+-- function acHglxDialog:touchEvent(fn,x,y,touch)
+--     if fn=="began" then
+--         if self.touchEnable==false or SizeOfTable(self.touchArr)>=2 or touch==nil then
+--              return 0
+--         end
+--         self.isMoved=false
+--         self.touchArr[touch]=touch
+--         local touchIndex=0
+--         for k,v in pairs(self.touchArr) do
+--             if touchIndex==0 then
+--                  self.firstOldPos=CCDirector:sharedDirector():convertToGL(v:getLocationInView())
+--             else
+--                  self.secondOldPos=CCDirector:sharedDirector():convertToGL(v:getLocationInView())
+--             end
+--             touchIndex=touchIndex+1
+--         end
+--         if touchIndex==1 then
+--             self.secondOldPos=nil
+--             self.lastTouchDownPoint=self.firstOldPos
+--         end
+--         if SizeOfTable(self.touchArr)>1 then
+--             self.multTouch=true
+--         else
+--             self.multTouch=false
+--         end
+--         return 1
+--     elseif fn=="moved" then
+--         if self.touchEnable==false then
+--              return 
+--         end
+--         self.isMoved=true
+
+--         if self.multTouch==true then --双点触摸
+--              self.zoomMidPosForSceneSp=self.sceneSp:convertToNodeSpace(ccpMidpoint(self.firstOldPos,self.secondOldPos))
+--              self.zoomMidPosForWorld=ccpMidpoint(self.firstOldPos,self.secondOldPos)
+--              local beforeZoomDis=ccpDistance(self.firstOldPos,self.secondOldPos)
+--              local pIndex=0
+--              local curFirstPos
+--              local curSecondPos
+--              for  k,v in pairs(self.touchArr) do
+--                  if v==touch then
+--                       if pIndex==0 then
+--                             curFirstPos=CCDirector:sharedDirector():convertToGL(v:getLocationInView())
+--                       else 
+--                             curSecondPos=CCDirector:sharedDirector():convertToGL(v:getLocationInView())
+--                       end
+--                       do
+--                           break
+--                       end
+--                  end
+--                  pIndex=pIndex+1
+--              end
+--              local afterZoomDis
+--              if curFirstPos~=nil then
+--                 afterZoomDis=ccpDistance(curFirstPos,self.secondOldPos)
+--                 self.firstOldPos=curFirstPos
+--              elseif curSecondPos~=nil then
+--                 afterZoomDis=ccpDistance(self.firstOldPos,curSecondPos)
+--                 self.secondOldPos=curSecondPos
+--              end
+--              local subDis=0
+--              local sl=1
+             
+--              if afterZoomDis==nil or beforeZoomDis==nil then
+--                    afterZoomDis=0
+--                    beforeZoomDis=0
+--              end
+--              if afterZoomDis>beforeZoomDis then --放大
+--                  subDis=afterZoomDis-beforeZoomDis  
+--                  sl=(subDis/200)*0.2
+--                  self.curScale=math.min(self.maxScale,sl+self.mapSp:getScale())
+--              else --缩小
+--                  subDis=afterZoomDis-beforeZoomDis  
+--                  sl=(subDis/200)*0.2
+--                  self.curScale=math.max(self.minScale,sl+self.mapSp:getScale())
+--              end
+--              self.mapSp:setScale(self.curScale)
+--              local newPosForSceneSpToWorld=self.sceneSp:convertToWorldSpace(self.zoomMidPosForSceneSp)
+--              local newAddPos=ccpSub(newPosForSceneSpToWorld,self.zoomMidPosForWorld)
+--              local newmapSpPos=ccpSub(ccp(self.mapSp:getPosition()),newAddPos)
+--              self:checkBound2(newmapSpPos)
+--              -- self.mapSp:setPosition(newmapSpPos)
+--              -- self.cellWH=100*self.curScale
+--              self:updaeMap()
+--         else --单点触摸
+--              local curPos=CCDirector:sharedDirector():convertToGL(touch:getLocationInView())
+--              local moveDisPos=ccpSub(curPos,self.firstOldPos)
+--              local moveDisTmp=ccpSub(curPos,self.lastTouchDownPoint)
+--              self.mapMoveDisPos=moveDisPos
+--              if (math.abs(moveDisTmp.y)+math.abs(moveDisTmp.x))<5 then
+--                  self.isMoved=false
+--                  return
+--              end
+             
+--              self.curPos=ccpAdd(self.curPos,moveDisPos)
+--              self:updaeMap()
+--              self.firstOldPos=curPos
+--              self.isMoving=true
+--         end
+--     elseif fn=="ended" then
+--         if self.touchEnable==false then
+--              return 
+--         end
+           
+--        if self.touchArr[touch]~=nil then
+--            self.touchArr[touch]=nil
+--            local touchIndex=0
+--             for k,v in pairs(self.touchArr) do
+--                 if touchIndex==0 then
+--                      self.firstOldPos=CCDirector:sharedDirector():convertToGL(v:getLocationInView())
+--                 else
+--                      self.secondOldPos=CCDirector:sharedDirector():convertToGL(v:getLocationInView())
+--                 end
+--                 touchIndex=touchIndex+1
+--             end
+--             if touchIndex==1 then
+--                 self.secondOldPos=nil
+--             end
+--             if SizeOfTable(self.touchArr)>1 then
+--                 self.multTouch=true
+--             else
+--                 self.multTouch=false
+--             end
+--        end
+--        if  self.isMoving==true then
+--             self.isMoving=false
+--        end
+--     else
+--         self.touchArr=nil
+--         self.touchArr={}
+--     end
+-- end
+
+-- -- 移动地图比如向左移动，如果超框了，sp移动到另一侧，然后修改数组
+-- function acHglxDialog:updaeMap()
+--     self:checkBound()
+--     self:mapMove()   
+-- end
+
+-- function acHglxDialog:dayinW()
+--     -- local str=""
+--     -- for wNum=1,self.wNum do
+--     --     str=str..self.mapAreaTb[wNum][1].xid..","
+--     -- end
+--     -- print(str)
+-- end
+
+-- function acHglxDialog:dayinH()
+--     -- local str=""
+--     -- for wNum=1,self.wNum do
+--     --     for hNum=1,self.hNum do
+--     --         if wNum==1 then
+--     --             str=str..self.mapAreaTb[1][hNum].yid..","
+--     --         end
+--     --     end
+--     -- end
+--     -- print(str)
+-- end
+
+-- function acHglxDialog:mapMove()
+--     local px=self.curPos.x-self.jzPos.x
+--     local py=self.curPos.y-self.jzPos.y
+--     local moveState1=0 --0不动 1左边超框 2右边超框 
+--     local moveState2=0 --0不动 1下面超框 2上面超框
+--     self.mapSp:setPosition(self.curPos.x, self.curPos.y)
+--     for wNum=1,self.wNum do
+--         for hNum=1,self.hNum do
+--             local data=self.mapAreaTb[wNum][hNum]
+--             if px<-self.cellWH*self.curScale and wNum==1 then
+--                 moveState1=1
+--                 data.xid=data.xid+self.wNum
+--             elseif px>0 and wNum==self.wNum then
+--                 moveState1=2
+--                 data.xid=data.xid-self.wNum
+--             end
+--             if py<-self.cellWH*self.curScale and hNum==1 then
+--                 moveState2=3
+--                 data.yid=data.yid+self.hNum
+--             elseif py>0 and hNum==self.hNum then
+--                 moveState2=4
+--                 data.yid=data.yid-self.hNum
+--             end
+--             if moveState1>0 or moveState2>0 then
+--                 data.posTb.x=(data.xid-1)*self.cellWH
+--                 data.posTb.y=(data.yid-1)*self.cellWH
+--                 data.areaSp:setPosition(data.posTb)
+--                 data.areaLb:setPosition(data.posTb)
+--                 data.areaLb:setString(data.xid..","..data.yid)
+--             end
+--         end
+--     end
+--     if moveState1>0 or moveState2>0 then
+--         if moveState1==1 then
+--             self.jzPos.x=self.jzPos.x-self.cellWH*self.curScale
+--             self:dayinW()
+--             local moveTb=table.remove(self.mapAreaTb,1)
+--             table.insert(self.mapAreaTb, moveTb)
+--             self:dayinW()
+--         elseif moveState1==2 then
+--             self.jzPos.x=self.jzPos.x+self.cellWH*self.curScale
+
+--             self:dayinW()
+--             local moveTb=table.remove(self.mapAreaTb,self.wNum)
+--             table.insert(self.mapAreaTb, 1, moveTb)
+--             self:dayinW()
+--         end
+--         if moveState2==3 then
+--             self.jzPos.y=self.jzPos.y-self.cellWH*self.curScale
+
+--             self:dayinH()
+
+--             for wNum=1,self.wNum do
+--                 local moveTb=table.remove(self.mapAreaTb[wNum],1)
+--                 table.insert(self.mapAreaTb[wNum], moveTb)
+--             end
+--             self:dayinH()
+--         elseif moveState2==4 then
+--             self.jzPos.y=self.jzPos.y+self.cellWH*self.curScale
+
+--             self:dayinH()
+--             for wNum=1,self.wNum do
+--                 local moveTb=table.remove(self.mapAreaTb[wNum],self.hNum)
+--                 table.insert(self.mapAreaTb[wNum], 1, moveTb)
+--             end
+--             self:dayinH()
+--         end
+--     end
+-- end
+
+-- function acHglxDialog:updateMapPos_data(addx,addy)
+--     for wNum=1,self.wNum do
+--         for hNum=1,self.hNum do
+--             local moveTb=table.remove(self.mapAreaTb[wNum],1)
+--             table.insert(self.mapAreaTb[wNum], moveTb)
+--         end
+--     end
+-- end
+
+-- function acHglxDialog:getShowRect()
+--     return {0,0,self.bkgW-self.mapW*self.curScale,self.bkgH-self.mapH*self.curScale}
+-- end
+
+-- function acHglxDialog:checkBound()
+--     if self.curPos.x>0 then
+--         self.curPos.x=0
+--      elseif self.curPos.x<self:getShowRect()[3] then
+--         self.curPos.x=self:getShowRect()[3]
+--      end
+--      if self.curPos.y>0 then
+--          self.curPos.y=0
+--      elseif self.curPos.y<self:getShowRect()[4]  then
+--          self.curPos.y=self:getShowRect()[4]
+--      end
+-- end
+
+-- function acHglxDialog:checkBound2(posTb)
+--     if posTb.x>0 then
+--         posTb.x=0
+--      elseif posTb.x<self:getShowRect()[3] then
+--         posTb.x=self:getShowRect()[3]
+--      end
+--      if posTb.y>0 then
+--          posTb.y=0
+--      elseif posTb.y<self:getShowRect()[4]  then
+--          posTb.y=self:getShowRect()[4]
+--      end
+--      self.mapSp:setPosition(posTb)
+--      print("....s......", self.curScale, posTb.x, posTb.y, self:getShowRect()[3], self:getShowRect()[4])
+-- end
+
+-- function setSafeAnchor(node, anchorX, anchorY)
+--   local diffX = anchorX * node:getContentSize().width  * (node:getScaleX() - 1)
+--   local diffY = anchorY * node:getContentSize().height * (node:getScaleY() - 1)
+ 
+--   node:setAnchorPoint(anchorX, anchorY)
+--   node:setPositionX(node:getPositionX() + diffX)
+--   node:setPositionY(node:getPositionY() + diffY)
+
+--   -- setSafeAnchor: function(node, anchorX, anchorY) {
+--   --       // let diffX = (anchorX) * node.getContentSize().width * (node.scaleX - 1);
+--   --       // let diffY = (anchorY) * node.getContentSize().height * (node.scaleY - 1);
+--   --       let diffX = (anchorX - node.anchorX) * node.getContentSize().width * node.scaleX;
+--   --       let diffY = (anchorY - node.anchorY) * node.getContentSize().height * node.scaleY;
+--   --       node.setAnchorPoint(anchorX, anchorY);
+--   --       node.x += diffX;
+--   --       node.y += diffY;
+--   --       let children = node.children;
+--   --       for (let i = 0; i &lt; children.length; i++) {
+--   --           var child = children[i];
+--   --           child.x -= diffX;
+--   --           child.y -= diffY;
+--   --       }
+--   --   }
+-- end
+
+
+
+-- -- function acHglxDialog:showDialog1()
+-- --     local tipStr=""
+-- --     local sd,td,tw,th=G_showNewDialog(self.layerNum, CCSizeMake(600, 350))
+
+-- --     local function sureHandler()
+-- --         sd:close()
+-- --     end
+-- --     local function cancelHandler()
+-- --         sd:close()
+-- --     end
+
+-- --     G_addWrapLb(td, ccp(tw*0.5,180), getlocal("xx"), 22, tw-30, {anchorCcp=ccp(0.5,0.5),lbType="center"})
+-- --     G_addBtn(td, self.layerNum, ccp(tw*0.25,10), getlocal("confirm"), "BtnOkSmall.png","BtnOkSmall_Down.png", sureHandler, {anchorCcp=ccp(0.5,0)})
+-- --     G_addBtn(td, self.layerNum, ccp(tw*0.75,10), getlocal("cancel"), "BtnOkSmall.png","BtnOkSmall_Down.png", cancelHandler, {anchorCcp=ccp(0.5,0)})
+-- -- end

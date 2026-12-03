@@ -1,0 +1,20 @@
+lhljBzdlCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本（当前只有1个版本）
+        version=1,
+        --开启等级
+        levelLimit=1,
+        --直购档位（国内档位，人民币，国外消耗金币数）
+        chargeIndex={CN={11,268},GEM={2,305},cost=900},
+        --列表1输出：days=天数；type=奖励类型（1=N选1奖励，2=全部领取奖励）；banner=奖励内容对应banner（若type类型=1，则选择不同奖励是，banner需要对应切换）；r=奖励(perReward表示N选1奖励，reward表示全获得）；
+        rewardList={
+            {days=1,type=2,banner={"banner5.png"},r={p={{p8764=2,index=1,isflash=1},{p8765=100,index=2,isflash=1}},tr={{a20026=100,index=3,isflash=1}},lhlj={{p1=50,index=4},{p3=50,index=5}}}},
+            {days=2,type=2,banner={"banner5.png"},r={p={{p8764=3,index=1,isflash=1},{p8765=200,index=2,isflash=1}},tr={{a20026=100,index=3,isflash=1}},lhlj={{p1=100,index=4},{p5=30,index=5}}}},
+            {days=3,type=2,banner={"banner5.png"},r={p={{p8764=5,index=1,isflash=1},{p8765=300,index=2,isflash=1}},tr={{a20026=100,index=3,isflash=1}},lhlj={{p1=200,index=4},{p6=5,index=5}}}},
+        },
+    },
+}

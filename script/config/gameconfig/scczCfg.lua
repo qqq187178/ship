@@ -1,0 +1,17 @@
+scczCfg={
+    cfg1={
+        sortid=231,
+        type=1,
+        rewardTb={
+            --商店：value：价格。R:固定奖励。Pool：绑定奖池。Limit：次数限制。
+            shopList={
+                {value=70,index=1,limit=10,r={r={{r1=1000,index=1}}},pool="p1",poolSection={200,50000}},
+                {value=130,index=2,limit=10,r={r={{r2=1000,index=1}}},pool="p2",poolSection={100,30000}},
+                {value=100,index=3,limit=10,r={r={{r4=100,index=1}}},pool="p3",poolSection={20,5000}},
+                {value=110,index=4,limit=10,r={r={{r5=100,index=1}}},pool="p4",poolSection={20,5000}},
+                {value=520,index=5,limit=10,r={r={{r6=10,index=1}}},pool="p5",poolSection={10,2500}},
+                {value=1060,index=6,limit=10,r={p={{p5055=2,index=1}}},pool="p6",poolSection={5,1250}},
+            },
+        },
+    },
+}

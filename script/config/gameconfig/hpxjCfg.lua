@@ -1,0 +1,37 @@
+hpxjCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本
+        version=1,
+        --开启等级
+        levelLimit=90,
+        --购买道具消耗钻石
+        gem=298,
+        --可选抽奖次数
+        drawTime={1,5},
+        --格子 1战斗机 2运输机
+        boxList={1,2,1,2,1,1,1,2,1,2,1,2,1,1,2,1,1,2,1,2},
+        --能量条需求
+        needExp=10,
+        --抽奖消耗道具
+        drawProp={hpxj={{p1=1,index=1}}},
+        --前端奖池预览
+        pool={drt={{f17=1,index=1},{f16=1,index=2},{f15=1,index=3},{f14=1,index=4},{f13=1,index=5},{f12=1,index=6},{f11=1,index=7},{f10=1,index=8},{f9=1,index=9},{f8=1,index=10},{f7=1,index=11},{f6=1,index=12},{f5=1,index=13},{p1=200,index=14},{p1=100,index=15},{p1=50,index=16}}},
+        --任务输出：i=任务排序；k=任务key；v1=任务参数1；v2=任务参数2；l=每日完成次数；r=任务奖励；
+        taskList={
+            ---当天登录过游戏
+            {i=1,k="dl2",v1=1,l=1,r={hpxj={{p1=1,index=1}}}},
+            ---累计充值钻石
+            {i=2,k="gb",v1=50,l=1,r={hpxj={{p1=1,index=1}}}},
+            ---消耗x点体力
+            {i=3,k="xt",v1=30,l=1,r={hpxj={{p1=1,index=1}}}},
+            ---在火线补给中购买x次物品
+            {i=4,k="bb",v1=10,l=1,r={hpxj={{p1=1,index=1}}}},
+            ---贸易掠夺X次（不要求战斗胜利，次数扣了即可）
+            {i=5,k="ld",v1=4,l=1,r={hpxj={{p1=1,index=1}}}},
+        },
+    },
+}

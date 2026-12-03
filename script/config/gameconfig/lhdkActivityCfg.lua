@@ -1,0 +1,31 @@
+lhdkActivityCfg={
+    --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+    sortId=-8,
+    --前端版本（1=初版）
+    version=1,
+    --每日任务：type=任务类型；value1=参数1；value2=参数2（特殊任务会包含2个参数)；limit=可完成次数（不填表示不限制完成次数）；point=积分；
+    dailyrw={
+        ---登录{0}/{1}次
+        {type="dl",value1=1,limit=1,point=5},
+        ---开启宝箱{0}/{1}次
+        {type="ac_bx",value1=30,point=1},
+        ---竞技场挑战{0}/{1}次
+        {type="ac_p1",value1=3,limit=5,point=5},
+        ---升级飞艇{0}/{1}次
+        {type="ac_c1",value1=1,limit=5,point=1},
+        ---消费{0}/{1}钻石
+        {type="xf",value1=100,limit=50,point=2},
+        ---关卡挑战胜利{0}/{1}次
+        {type="ac_gq",value1=1,point=1},
+        ---消费{0}/{1}银票
+        {type="ac_xh2",value1=500,limit=10,point=1},
+    },
+    --每日进度奖励：mb=目标积分；free=免费奖励；
+    dailyre={
+        {mb=20,free={p={{p8765=25,index=2}},lhlj={{p1=20,index=1},{p3=1,index=3}}}},
+        {mb=40,free={p={{p8764=1,index=1}},lhlj={{p1=30,index=2},{p3=2,index=3}}}},
+        {mb=60,free={p={{p8764=1,index=1},{p8765=50,index=2}},lhlj={{p3=2,index=3}}}},
+        {mb=80,free={p={{p8764=1,index=1},{p8765=100,index=2}},lhlj={{p3=3,index=3}}}},
+        {mb=100,free={p={{p8764=2,index=2},{p8765=100,index=3}},lhlj={{p6=1,index=1},{p3=5,index=4}}}},
+    },
+}

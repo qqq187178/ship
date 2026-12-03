@@ -1,0 +1,40 @@
+hymzCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本
+        version=1,
+        --开启等级
+        levelLimit=30,
+        --礼包初始价格
+        initCost=15500,
+        --折扣随机范围
+        randDisc={0.005,0.01},
+        --最大折扣  礼包价格: initCost*(1-max（当前折扣，maxDisc）)
+        maxDisc=0.8,
+        --每日免费抽奖次数
+        freeTime=1,
+        --抽奖次数
+        drawTime={1,5},
+        --钻石购买抽奖道具价格
+        gem=148,
+        --钻石购买每日限制
+        buyLimit=100,
+        --自选奖励栏位数
+        chooseNum=3,
+        --抽奖消耗道具
+        drawProp={hymz={{p1=1,index=1}}},
+        --礼包固定内容
+        rewardList={p={{p4001=500,index=2}},dmt={{p1=1000,index=1}}},
+        --自选奖励1
+        choose1={p={{p8078=3,index=1},{p8077=4,index=2},{p7157=3,index=3},{p7152=3,index=4},{p7156=4,index=5},{p7151=4,index=6},{p8460=4,index=7},{p8118=14,index=8}}},
+        --自选奖励2
+        choose2={p={{p8518=1,index=1},{p7155=3,index=2},{p7150=3,index=3},{p4002=40,index=5}},tac={{r5=8,index=4}},dmt={{p22=3000,index=6}}},
+        --自选奖励3
+        choose3={p={{p7154=1,index=1},{p7149=1,index=2},{p7153=2,index=3},{p7148=2,index=4},{p8115=300,index=6},{p8116=300,index=7},{p8117=300,index=8}},tac={{r4=12,index=5}}},
+        --前端奖池预览
+        pool={p={{p7154=1,index=1},{p7153=1,index=2},{p7149=1,index=3},{p7148=1,index=4},{p8115=25,index=9},{p8116=25,index=10},{p8117=25,index=11},{p4001=100,index=12}},dmt={{p22=50,index=5},{p1=100,index=6}},tac={{r4=1,index=7},{r3=50,index=8}}},
+    },
+}

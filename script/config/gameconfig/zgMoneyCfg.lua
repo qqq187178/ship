@@ -1,0 +1,242 @@
+--对应cfg_pay2.php
+zgMoneyCfg={
+	[201]={RMB=6,CNY=6,EUR=0.99,EUR_DE=0.99,EUR_LU=0.99,EUR_IE=0.99,EUR_AT=0.99,EUR_CH=0.99,EUR_NL=0.99,EUR_ES=0.99,GBP_GB=0.89,CHF_CH=1.00,MXN_MX=25.00,USD_AR=0.99},
+	[202]={RMB=30,CNY=30,EUR=5.99,EUR_DE=5.99,EUR_LU=5.99,EUR_IE=5.99,EUR_AT=5.99,EUR_CH=5.99,EUR_NL=5.99,EUR_ES=5.99,GBP_GB=4.99,CHF_CH=6.00,MXN_MX=149.00,USD_AR=5.99},
+	[203]={RMB=98,CNY=98,EUR=16.99,EUR_DE=16.99,EUR_LU=16.99,EUR_IE=16.99,EUR_AT=16.99,EUR_CH=16.99,EUR_NL=16.99,EUR_ES=16.99,GBP_GB=14.99,CHF_CH=17.00,MXN_MX=429.00,USD_AR=16.99},
+	[204]={RMB=198,CNY=198,EUR=32.99,EUR_DE=32.99,EUR_LU=32.99,EUR_IE=32.99,EUR_AT=32.99,EUR_CH=32.99,EUR_NL=32.99,EUR_ES=32.99,GBP_GB=28.99,CHF_CH=32.00,MXN_MX=849.00,USD_AR=32.99},
+	[205]={RMB=328,CNY=328,EUR=54.99,EUR_DE=54.99,EUR_LU=54.99,EUR_IE=54.99,EUR_AT=54.99,EUR_CH=54.99,EUR_NL=54.99,EUR_ES=54.99,GBP_GB=47.99,CHF_CH=55.00,MXN_MX=1399.00,USD_AR=54.99},
+	[206]={RMB=648,CNY=648,EUR=109.99,EUR_DE=109.99,EUR_LU=109.99,EUR_IE=109.99,EUR_AT=109.99,EUR_CH=109.99,EUR_NL=109.99,EUR_ES=109.99,GBP_GB=94.99,CHF_CH=110.00,MXN_MX=2799.00,USD_AR=109.99},
+	[207]={RMB=60,CNY=60, EUR=9.99,EUR_DE=9.99,EUR_LU=9.99,EUR_IE=9.99,EUR_AT=9.99,EUR_CH=9.99,EUR_NL=9.99,EUR_ES=9.99,GBP_GB=8.99,CHF_CH=9.00,MXN_MX=179.00,USD_AR=8.99},
+	[208]={RMB=12,CNY=12, EUR=2.99,EUR_DE=2.99,EUR_LU=2.99,EUR_IE=2.99,EUR_AT=2.99,EUR_CH=2.99,EUR_NL=2.99,EUR_ES=2.99,GBP_GB=2.49,CHF_CH=3.00,MXN_MX=75.00,USD_AR=2.99},
+	[209]={RMB=18,CNY=18, EUR=3.99,EUR_DE=3.99,EUR_LU=3.99,EUR_IE=3.99,EUR_AT=3.99,EUR_CH=3.99,EUR_NL=3.99,EUR_ES=3.99,GBP_GB=3.49,CHF_CH=4.00,MXN_MX=99.00,USD_AR=3.99},
+	[210]={},
+	[211]={},
+}
+
+
+zgMoneyCfg2={
+	[201]={
+		RMB=6,
+		CNY=6,
+		EUR=G_getPayCfg_EUR_zgMoney(201),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(201),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(201),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(201),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(201),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(201),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(201),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(201),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(201),
+		CHF_CH=1.00,
+		MXN_MX=25.00,
+		USD_AR=0.99
+	},
+	[202]={
+		RMB=30,
+		CNY=30,
+		EUR=G_getPayCfg_EUR_zgMoney(202),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(202),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(202),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(202),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(202),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(202),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(202),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(202),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(202),
+		CHF_CH=6.00,
+		MXN_MX=149.00,
+		USD_AR=5.99
+	},
+	
+	[203]={
+		RMB=98,
+		CNY=98,
+		EUR=G_getPayCfg_EUR_zgMoney(203),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(203),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(203),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(203),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(203),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(203),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(203),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(203),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(203),
+		CHF_CH=17.00,
+		MXN_MX=429.00,
+		USD_AR=16.99
+	},
+	
+	[204]={
+		RMB=198,
+		CNY=198,
+		EUR=G_getPayCfg_EUR_zgMoney(204),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(204),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(204),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(204),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(204),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(204),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(204),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(204),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(204),
+		CHF_CH=32.00,
+		MXN_MX=849.00,
+		USD_AR=32.99
+	},
+	
+	[205]={
+		RMB=328,
+		CNY=328,
+		EUR=G_getPayCfg_EUR_zgMoney(205),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(205),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(205),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(205),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(205),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(205),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(205),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(205),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(205),
+		CHF_CH=55.00,
+		MXN_MX=1399.00,
+		USD_AR=54.99
+	},
+	
+	[206]={
+		RMB=648,
+		CNY=648,
+		EUR=G_getPayCfg_EUR_zgMoney(206),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(206),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(206),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(206),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(206),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(206),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(206),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(206),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(206),
+		CHF_CH=110.00,
+		MXN_MX=2799.00,
+		USD_AR=109.99
+	},
+	
+	[207]={
+		RMB=60,
+		CNY=60,
+		EUR=G_getPayCfg_EUR_zgMoney(207),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(207),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(207),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(207),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(207),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(207),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(207),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(207),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(207),
+		CHF_CH=9.00,
+		MXN_MX=179.00,
+		USD_AR=8.99
+	},
+	
+	[208]={
+		RMB=12,
+		CNY=12,
+		EUR=2.99,
+		EUR=G_getPayCfg_EUR_zgMoney(208),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(208),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(208),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(208),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(208),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(208),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(208),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(208),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(208),
+		CHF_CH=3.00,
+		MXN_MX=75.00,
+		USD_AR=2.99
+	},
+	
+	[209]={
+		RMB=18,
+		CNY=18,
+		EUR=G_getPayCfg_EUR_zgMoney(209),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(209),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(209),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(209),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(209),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(209),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(209),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(209),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(209),
+		CHF_CH=4.00,
+		MXN_MX=99.00,
+		USD_AR=3.99
+	},
+	
+	[210]={
+		RMB=36,
+		CNY=36,
+		EUR=G_getPayCfg_EUR_zgMoney(210),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(210),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(210),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(210),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(210),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(210),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(210),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(210),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(210),
+		CHF_CH=5.00,
+		MXN_MX=99.00,
+		USD_AR=4.99
+	},
+	
+	[211]={
+		RMB=128,
+		CNY=128,
+		EUR=G_getPayCfg_EUR_zgMoney(211),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(211),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(211),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(211),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(211),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(211),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(211),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(211),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(211),
+		CHF_CH=20.00,
+		MXN_MX=399.00,
+		USD_AR=19.99
+	},
+	[212]={
+		RMB=268,
+		CNY=268,
+		EUR=G_getPayCfg_EUR_zgMoney(212),
+		EUR_DE=G_getPayCfg_EUR_zgMoney(212),
+		EUR_LU=G_getPayCfg_EUR_zgMoney(212),
+		EUR_IE=G_getPayCfg_EUR_zgMoney(212),
+		EUR_AT=G_getPayCfg_EUR_zgMoney(212),
+		EUR_CH=G_getPayCfg_EUR_zgMoney(212),
+		EUR_NL=G_getPayCfg_EUR_zgMoney(212),
+		EUR_ES=G_getPayCfg_EUR_zgMoney(212),
+		GBP_GB=G_getPayCfg_EUR_zgMoney2(212),
+		CHF_CH=40.00,
+		MXN_MX=899.00,
+		USD_AR=39.99
+	},
+}
+
+zgMoneyCfg_us={
+	ios={
+	    		{id="prop.msfen.60.107649", money=0.99},
+	    		{id="prop.msfen.300.10750", money=4.99},
+	    		{id="prop.msfen.540.10751", money=8.99},
+	    		{id="prop.msfen.900.10755", money=14.99},
+	    		{id="prop.msfen.1800.10752", money=29.99},
+	    		{id="prop.msfen.3000.10753", money=49.99},
+	    		{id="prop.msfen.6000.10754", money=99.99},
+    	},
+    android={
+        		{id="prop.msfen.60.107642", money=0.99},
+	    		{id="prop.msfen.300.107643", money=4.99},
+	    		{id="prop.msfen.540.107644", money=8.99},
+	    		{id="prop.msfen.900.107645", money=14.99},
+	    		{id="prop.msfen.1800.107646", money=29.99},
+	    		{id="prop.msfen.3000.107647", money=49.99},
+	    		{id="prop.msfen.6000.107648", money=99.99},
+        	}
+}
+

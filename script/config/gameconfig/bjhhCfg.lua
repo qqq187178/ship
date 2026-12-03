@@ -1,0 +1,12 @@
+bjhhCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本
+        version=1,
+        --开启等级
+        levelLimit=30,
+    },
+}

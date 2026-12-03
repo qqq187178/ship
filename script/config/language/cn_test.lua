@@ -1,0 +1,41 @@
+wzCfg["cntest"]=
+{
+	phased_guide_tip_104="可储存大量资源，保护您储存的资源不受损失！",
+	superEquip_skillName_s1="繁荣破坏",
+	sample_build_des_10="提高所有资源%s的#sample_build_name_10#容量，并保护这部分资源不受损失",
+	sample_tech_des_24="#meijizengjia#同玩家战斗时资源获取量10%",
+	sample_tech_des_26="#meijizengjia#同玩家战斗时资源获取量10%",
+	sample_tech_des_27="#meijizengjia#同玩家战斗时资源获取量10%",
+	scout_content_player_plunder="%s胜利后最多可以获取%s.",
+	alliance_event_tip_1="%s遭到%s攻击!",
+	chenggonglueduowanjia="成功击败玩家",
+	fight_state_info="遭受攻击时:若迎战，则战斗中可能会损失兵力，但胜利后资源不会遭受损失;若不迎战，则不会损失兵力，但资源会遭受损失.",
+	resource_protected_tip="当前#sample_build_name_10#保护每种资源%s不受损失",
+	showResourceRank="战胜者",
+	sample_tech_name_21="战斗缴获",
+	alliance_event_10="%s遭到了%s攻击，对方获得了（%s）资源",
+	help3_t1_t7_content="提高所有资源的仓库容量，并且这部分资源不会遭受损失。",
+	help4_t3_t3="攻击",
+	help6_t1_t1_content="Q:为什么我VIP到达3级还是没有增加建造队列？\nA:当您VIP符合增加建造队列条件后，需要点击主界面右边快捷栏中带有加号的图标购买建造队列。\nQ:如何进入商店呢？\nA:点击界面最下方的“物品”按钮，即可显示您的包裹以及商店界面。\nQ:怎么样升级更快？\nA:做主线任务获得经验最多，另外日常任务、战斗都会有经验奖励。\nQ:能量值不足怎么办呢？\nA:可以等待时间恢复，也可以点击主界面左上角头像区域打开玩家信息面板，点击能量值后面的箭头进行购买。\nQ:资源达到上限能获得资源吗？\nA:在使用资源包时，资源可以临时性的超出上限，但资源超过上限后，即会停止生产，采集和战胜获得的返回基地的资源也不会超过上限，多出的部分会被扔掉。\nQ:角色技能可以重置吗？\nA:如果对您当前的角色技能不满意，可以在技能界面点击重置按钮进行重新分配,重置技能点，是需要消耗钻石的。",
+	dailytask_name_6="成功攻击非NPC%s次",
+	task_name_group_2="攻打敌人",
+	task_desc_group_2="前往世界地图，并成功攻击敌人",
+	military_rank_desc5="6.在世界地图中发生的矿战和基地战中，击毁的舰船（电脑的舰队不计算）便可获得军功。",
+	sample_prop_des_509="#shiyonghou#，您不会遭到攻击或侦察，持续12小时；如果攻击其他目标，则状态取消",
+	sample_prop_des_5013="#shiyonghou#，您不会遭到攻击或侦察，持续24小时；如果攻击其他目标，则状态取消",
+	sample_prop_des_5014="#shiyonghou#，您不会遭到攻击或侦察，持续72小时；如果攻击其他目标，则状态取消",
+	help2_t1_t5_content="荣誉为玩家之间战斗胜利的荣誉值\n在世界地图战胜其它目标获得，并且可以在角色面板和荣誉排行榜查看",
+	help4_t3_t3="战胜",
+	help4_t3_t3_content="如果战胜其他目标基地中防守的舰队，则可获得他的未受仓库保护资源的10%，但总量不超过舰队的最大载重量。如果是战胜其他目标在资源点中的防守舰队，那么将会获得之前驻军生产的所有资源，同时继续生产资源直至载重量装满。",
+	activity_personalHonor_rule1="1.攻击其他目标基地和所占据的野外资源点并获胜，便可获得荣誉。荣誉排名情况可通过主界面下方功能栏中的“排行榜”按钮查看。",
+	daily_task_name_202="世界地图上攻打%s次其它的基地",
+	activity_ghostWars_medalsAdd="活动期间的军功提高%s%。",
+	littleHelper_NBSkill="强力技能",
+	rpshop_info5="5.军功币通过获取军功获得！",
+	littleHelper_guide_tip_34="搜索目标后进行战斗并打扫战场中的资源",
+	activity_battleRoad_des1="活动期间攻打其他目标的基地或所占岛屿矿点，便可根据攻打的次数来领取奖励。",
+
+}
+
+
+

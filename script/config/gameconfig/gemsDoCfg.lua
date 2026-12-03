@@ -1,0 +1,38 @@
+gemsDoCfg={
+    --列表1输出：cellNums=最小数量单位；gems=最小数量单位对应钻石价值；
+    propList={
+        ---钢铁
+        userinfo_r1={cellNums=10000,gems=1},
+        ---铝矿
+        userinfo_r2={cellNums=7500,gems=1},
+        ---钛矿
+        userinfo_r3={cellNums=5000,gems=1},
+        ---石油
+        userinfo_r4={cellNums=2500,gems=1},
+        ---稀土
+        userinfo_gold={cellNums=2500,gems=1},
+        ---火控核芯
+        props_p393={cellNums=1,gems=10},
+        ---聚变核芯
+        props_p394={cellNums=1,gems=10},
+        ---导航核芯
+        props_p395={cellNums=1,gems=10},
+        ---爆燃核芯
+        props_p396={cellNums=1,gems=10},
+        ---荣誉勋章
+        props_p19={cellNums=1,gems=8},
+        ---革新精要
+        props_p6355={cellNums=1,gems=10},
+        ---8级战列舰生产道具
+        props_p8005={cellNums=1,gems=50},
+        ---8级潜艇生产道具
+        props_p8006={cellNums=1,gems=50},
+        ---8级护卫舰生产道具
+        props_p8007={cellNums=1,gems=50},
+        ---8级航母生产道具
+        props_p8008={cellNums=1,gems=50},
+        --- 深海秘宝建筑升级道具
+        relic_r2={cellNums=1,gems=50},
+
+    },
+}

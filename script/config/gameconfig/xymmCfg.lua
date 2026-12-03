@@ -1,0 +1,30 @@
+xymmCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本
+        version=1,
+        --开启等级
+        levelLimit=30,
+        --数字随机范围
+        randomRange={1,30},
+        --卡牌数
+        cardNum=16,
+        --翻牌消耗钻石
+        costGem=150,
+        --刷新消耗钻石数
+        refGem=100,
+        --刷新最低需要翻x张牌
+        refLimit=1,
+        --相同卡牌奖励倍数
+        awardMult=2,
+        --显示版本
+        appear=1,
+        --抽奖奖池预览
+        pool1={mecha={{e4=1,index=1},{e3=1,index=2},{c13=10,index=4},{c14=1,index=5},{c15=1,index=6},{c16=1,index=7},{c29=1,index=8},{c30=1,index=9},{c31=1,index=10},{c32=1,index=11},{c45=1,index=12},{c46=1,index=13},{c47=1,index=14},{c48=1,index=15},{c61=1,index=16},{c62=1,index=17},{c63=1,index=18},{c64=1,index=19},{c77=1,index=20},{c78=1,index=21},{c79=1,index=22},{c80=1,index=23},{c9=1,index=24},{c10=1,index=25},{c11=1,index=26},{c12=1,index=27},{c25=1,index=28},{c26=1,index=29},{c27=1,index=30},{c28=1,index=31},{c41=1,index=32},{c42=1,index=33},{c43=1,index=34},{c44=1,index=35},{c57=1,index=36},{c58=1,index=37},{c59=1,index=38},{c60=1,index=39},{c73=1,index=40},{c74=1,index=41},{c75=1,index=42},{c76=1,index=43},{c5=1,index=44},{c6=1,index=45},{c7=1,index=46},{c8=1,index=47},{c21=1,index=48},{c22=1,index=49},{c23=1,index=50},{c24=1,index=51},{c37=1,index=52},{c38=1,index=53},{c39=1,index=54},{c40=1,index=55},{c53=1,index=56},{c54=1,index=57},{c55=1,index=58},{c56=1,index=59},{c69=1,index=60},{c70=1,index=61},{c71=1,index=62},{c72=1,index=63},{c1=1,index=64},{c2=1,index=65},{c3=1,index=66},{c4=1,index=67},{c17=1,index=68},{c18=1,index=69},{c19=1,index=70},{c20=1,index=71},{c33=1,index=72},{c34=1,index=73},{c35=1,index=74},{c36=1,index=75},{c49=1,index=76},{c50=1,index=77},{c51=1,index=78},{c52=1,index=79},{c65=1,index=80},{c66=1,index=81},{c67=1,index=82},{c68=1,index=83}},p={{p7228=10,index=3}}},
+        --幸运奖池预览
+        pool2={mecha={{c13=1,index=1,isF=1},{c25=1,index=2},{mp13=1,index=4}},p={{p8023=1,index=3},{p7230=10,index=5}}},
+    },
+}

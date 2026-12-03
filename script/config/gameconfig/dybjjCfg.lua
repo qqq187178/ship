@@ -1,0 +1,24 @@
+dybjjCfg={
+    type=1,
+    sortId=300,
+    --前端外观版本（目前只有1个外观）
+    version=1,
+    --等级开关
+    levelLimit=15,
+    --收益率（显示用）
+    rRate=0.1,
+    --月卡内容及奖励：index=序号，order=排序；bgColor=背景色（1-4=绿蓝橙紫），icon=对应图标id；days=月卡持续天数；price=月卡价格档位（1-7对应充值档位的1-7）；gems=花费钻石购买价格（北美地区使用）；timeLimit=在此时间内续费，特权内容及每日奖励可提升至高级档（若本身已是高级档奖励，则在此时间内容充值保持高级档奖励，否则掉回基础档）；privilege1=基础档特权内容（在月卡持续天数可获得的属性或其他加成内容，对应hxbuff中paraList里的序号）；privilege2=高级档特权内容；isNew=是否显示new标识（1=显示new，0=不显示）；r1=基础档每日奖励；r2=高级档每日奖励
+    rewardList={
+        {index=1,order=3,bgColor=2,icon=1,lv=35,days=7,price=1,gems=60,timeLimit=259200,privilege1={16,27,24},privilege2={28,39,36},isNew=0,r1={p={{p5935=1,index=1},{p3402=5,index=2}}},r2={p={{p5935=2,index=1},{p3402=6,index=2}}}},
+        {index=2,order=4,bgColor=4,icon=3,lv=35,days=7,price=2,gems=300,timeLimit=259200,privilege1={18,20,22},privilege2={30,32,34},isNew=0,r1={p={{p5449=1,index=1},{p5922=30,index=2},{p5921=80,index=3}}},r2={p={{p5449=1,index=1},{p5922=40,index=2},{p5921=100,index=3}}}},
+        {index=3,order=8,bgColor=4,icon=2,lv=35,days=30,price=2,gems=300,timeLimit=604800,privilege1={17,24,19,21},privilege2={29,36,31,33},isNew=0,r1={p={{p5935=2,index=1},{p3408=1,index=2},{p3407=2,index=3}}},r2={p={{p5935=3,index=1},{p3408=2,index=2}}}},
+        {index=4,order=9,bgColor=3,icon=3,lv=35,days=30,price=3,gems=1000,timeLimit=604800,privilege1={18,42,26},privilege2={30,43,38},isNew=0,r1={p={{p5449=1,index=1},{p5922=40,index=2},{p5921=100,index=3}}},r2={p={{p5449=1,index=1},{p5922=60,index=2},{p5921=120,index=3}}}},
+        {index=5,order=5,bgColor=4,icon=1,lv=35,days=7,price=2,gems=300,timeLimit=259200,privilege1={16,20,22,64},privilege2={28,32,34,64},isNew=1,r1={p={{p5937=5,index=1},{p5936=15,index=2}},elite={{p1=50,index=3}}},r2={p={{p5937=8,index=1},{p5936=20,index=2}},elite={{p1=50,index=3}}}},
+        {index=6,order=10,bgColor=3,icon=1,lv=35,days=30,price=3,gems=1000,timeLimit=604800,privilege1={27,19,21,65},privilege2={39,31,33,65},isNew=1,r1={p={{p5937=8,index=1},{p5936=18,index=2}},elite={{p1=50,index=3}}},r2={p={{p5937=10,index=1},{p5936=25,index=2}},elite={{p1=50,index=3}}}},
+        {index=7,order=1,bgColor=2,icon=5,lv=15,days=7,price=1,gems=60,timeLimit=259200,privilege1={51,52},privilege2={54,55},isNew=0,r1={p={{p6330=40,index=1}}},r2={p={{p6332=1,index=1},{p6330=45,index=2}}}},
+        {index=8,order=6,bgColor=4,icon=5,lv=15,days=30,price=2,gems=300,timeLimit=604800,privilege1={56,57},privilege2={58,59},isNew=0,r1={p={{p6332=1,index=1},{p6330=50,index=2}}},r2={p={{p6332=2,index=1},{p6330=65,index=2}}}},
+        {index=9,order=2,bgColor=2,icon=4,lv=15,days=7,price=1,gems=60,timeLimit=259200,privilege1={45,46,47},privilege2={48,49,50},isNew=0,r1={p={{p6329=15,index=1}}},r2={p={{p6331=1,index=1},{p6329=20,index=2}}}},
+        {index=10,order=7,bgColor=4,icon=4,lv=15,days=30,price=2,gems=300,timeLimit=604800,privilege1={27,53,19,21},privilege2={61,62,63,60},isNew=0,r1={p={{p6331=2,index=1},{p6329=20,index=2}}},r2={p={{p6331=3,index=1},{p6329=25,index=2}}}},
+        {index=11,order=11,bgColor=3,icon=6,lv=50,days=7,price=3,gems=1500,timeLimit=259200,privilege1={96},privilege2={97},isNew=1,r1={mecha={{g1=1,index=1},{e5=10,index=2},{e2=2,index=3}}},r2={mecha={{g1=1,index=1},{e5=12,index=2},{e2=3,index=3}}}},
+    },
+}

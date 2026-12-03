@@ -1,0 +1,12 @@
+drawAcCfg={
+    --每日消耗钻石购买次数
+    nums=20,
+    --消耗钻石购买价格
+    cost=128,
+    --活动期间免费抽奖次数
+    dailyFree=1,
+    --抽奖消耗道具
+    drawP={lhlj={{p8=1,index=1}}},
+    --基础奖池
+    showPool={tr={{a10031=1,index=1},{a10032=1,index=2},{a10133=1,index=3},{a10233=1,index=4},{a10134=1,index=5},{a10234=1,index=6},{a10135=1,index=7},{a10235=1,index=8},{a10136=1,index=9},{a10236=1,index=10},{a10137=1,index=11},{a10237=1,index=12},{a10138=1,index=13},{a10238=1,index=14}},p={{p8764=1,index=15},{p8765=10,index=16},{p8765=5,index=17}}},
+}

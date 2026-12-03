@@ -1,0 +1,32 @@
+syktCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本（1=2022年7月）
+        version=1,
+        --开启等级
+        levelLimit=30,
+        --每日勘探次数
+        num=1000,
+        --小奖奖池
+        sp1={aum={{p1=1,index=1}},p={{p5827=1,index=2},{p5956=1,index=3}},alienArms={{ax14=1,index=4},{ax15=2,index=5},{ax16=1,index=6},{ax11=2,index=7},{ax12=1,index=8},{ax13=2,index=9},{ax1=300,index=10},{ax2=300,index=11},{ax3=300,index=12},{ax4=300,index=13}},minister={{p1=2000,index=14},{p2=80,index=15}},e={{p1=2,index=16},{p2=4,index=17},{p3=20,index=18},{p4=1000,index=19}},aw={{ap1=20,index=20},{ap2=20,index=21},{ap3=20,index=22},{ap4=20,index=23},{ap5=20,index=24},{exp=5000,index=25}}},
+        --90分钟奖池
+        bp1={p={{p4820=2,index=1},{p5194=2,index=3},{p5996=2,index=5}},uniadj={{p2=1,index=2}},minister={{p3=1,index=4}}},
+        --4小时奖池
+        bp2={p={{p4820=5,index=1},{p4821=3,index=2},{p4202=1,index=3},{p5194=5,index=5}},minister={{p4=1,index=4}}},
+        --8小时奖池
+        bp3={p={{p4822=5,index=1},{p4823=5,index=2},{p4917=1,index=3},{p4002=1,index=4},{p5273=2,index=5}}},
+        --12小时奖池
+        bp4={p={{p5112=8,index=1},{p5113=6,index=2},{p5114=5,index=3},{p230=1,index=4},{p4002=2,index=5}}},
+        --奖励列表输出：index=排序；timeNeed=消耗时间（分钟）；pool=对应奖池；timeCost=加速消耗钻石（单位：钻/分钟）；icon=前端图标（1=低级，2=中级，3=高级，4=超级）；
+        rewardList={
+            {index=1,timeNeed=0,pool="sp1"},
+            {index=2,timeNeed=90,pool="bp1",timeCost=1,icon=1},
+            {index=3,timeNeed=240,pool="bp2",timeCost=1,icon=2},
+            {index=4,timeNeed=480,pool="bp3",timeCost=1,icon=3},
+            {index=5,timeNeed=720,pool="bp4",timeCost=1,icon=4},
+        },
+    },
+}

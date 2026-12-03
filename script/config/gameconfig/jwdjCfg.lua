@@ -1,0 +1,32 @@
+jwdjCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本
+        version=1,
+        --开启等级
+        levelLimit=30,
+        --服务器奖励进度上限
+        severLimit=20000,
+        --玩家每次充能随机范围
+        drawRand={1,10},
+        --抽取次数
+        drawNum={1,5},
+        --抽取消耗钻石
+        gem=98,
+        --表彰奖励需要次数
+        times=20,
+        --领取服务器奖励需要充能x次
+        getLimit=5,
+        --服务器进度奖励
+        severReward={jwdj={{p1=1,index=1}}},
+        --抽奖消耗道具
+        drawProp={jwdj={{p1=1,index=1}}},
+        --抽奖奖池
+        p1={relic={{f306=1,index=1},{f305=1,index=2},{f304=1,index=3},{f303=1,index=4},{f302=1,index=5},{f301=1,index=6},{f206=1,index=7},{f205=1,index=8},{f204=1,index=9},{f203=1,index=10},{f202=1,index=11},{f201=1,index=12},{f106=1,index=13},{f105=1,index=14},{f104=1,index=15},{f103=1,index=16},{f102=1,index=17},{f101=1,index=18},{r1=1000,index=19},{r1=800,index=20},{r1=600,index=21},{r1=500,index=22},{r1=200,index=23},{r1=100,index=24}}},
+        --表彰奖励奖池
+        p2={relic={{f503=1,index=1},{f406=1,index=2},{f405=1,index=3},{f404=1,index=4},{f403=1,index=5},{f402=1,index=6},{f401=1,index=7},{r1=2000,index=8},{r1=1800,index=9},{r1=1500,index=10},{r1=1200,index=11}}},
+    },
+}

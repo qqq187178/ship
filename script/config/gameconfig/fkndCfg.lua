@@ -1,0 +1,55 @@
+fkndCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本
+        version=1,
+        --开启等级
+        levelLimit=30,
+        --抽奖消耗钻石（越抽越贵）
+        gem={0,50,75,100,150,200,250,300,375,450},
+        --剩余扭蛋数量对应重置消耗钻石数
+        resetGem={50,100,150,200,250,300,350,400,450,500},
+        --获取途径
+        getActive={"fknd","tjlb"},
+        --购买扭蛋金币消耗
+        buyCost=1,
+        --活动期间购买限制 配0无限制
+        buyLimit=100,
+        --扭蛋总数
+        eggNum=10,
+        --展示抽中倍率后中大奖概率
+        showRate=0.5,
+        --随机倍率奖励道具
+        randMult={fknd={{p2=1,index=1}}},
+        --重置倍率消耗扭蛋金币
+        resetCost={fknd={{p1=10,index=1}}},
+        --抽奖奖池1 五个自选奖励分别对应奖池p1-p5
+        p1={pdn={{p1=30,index=1},{p1=20,index=2},{p1=15,index=3},{p1=10,index=4},{p1=8,index=5},{p1=5,index=6},{p1=3,index=7},{p1=1,index=8}}},
+        --抽奖奖池2
+        p2={p={{p8079=100,index=1},{p8079=75,index=4},{p8079=50,index=7}},uniformTech={{p2=2000,index=2},{p1=200,index=3},{p2=1500,index=5},{p1=100,index=6},{p2=800,index=8}}},
+        --抽奖奖池3
+        p3={tac={{r1=1000,index=1},{r2=3,index=2},{r3=200,index=3},{r4=4,index=4},{r1=500,index=5},{r2=2,index=6},{r3=50,index=7},{r4=1,index=8}}},
+        --抽奖奖池4
+        p4={p={{p1400=5,index=1},{p1404=5,index=2},{p1401=5,index=3},{p1406=5,index=4},{p1403=5,index=5},{p1407=5,index=6}},elite={{p1=50,index=7},{p6=2,index=8}}},
+        --抽奖奖池5
+        p5={p={{p8115=100,index=1},{p8116=100,index=2},{p8117=100,index=3},{p8115=50,index=4},{p8116=50,index=5},{p8117=50,index=6},{p8119=50,index=7},{p8119=25,index=8}}},
+        --自选奖励：id=id；
+        choose={
+            {pdn={p2=1,index=1}},
+            {aum={p11=5,index=1}},
+            {tac={r5=1,index=1}},
+            {p={p5861=10,index=1}},
+            {p={p8118=1,index=1}},
+        },
+        --进度奖励：value=抽奖次数；r=奖励；
+        progressReward={
+            {value=5,r={fknd={{p1=100,index=1}}}},
+            {value=50,r={fknd={{p1=200,index=1}}}},
+            {value=100,r={fknd={{p1=350,index=1}}}},
+            {value=200,r={u={{gems=1800,index=1}},fknd={{p1=500,index=2}}}},
+        },
+    },
+}

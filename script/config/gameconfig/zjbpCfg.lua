@@ -1,0 +1,36 @@
+zjbpCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本（1=2020春节版,2=2020周年庆……）
+        version=1,
+        --开启等级
+        levelLimit=80,
+        --五连抽消耗抽奖券
+        cost=4,
+        --排行榜积分道具
+        acProp={zjbp={{p1=1,index=1}}},
+        --任务列表输出：type=任务类型；value=任务需求；point=单次奖励积分；r=任务奖励；
+        taskList={
+            ---在战争传记系统中，抽奖x次
+            {type="zj1",value=10,point=100,r={zjbp={{p1=100,index=1}},me={{p1=10,index=2}}}},
+            ---在战争传记系统中，新增x颗星（传记点）
+            {type="zj2",value=5,point=50,r={zjbp={{p1=50,index=1}},me={{scost=5,index=2},{p1=2,index=3}}}},
+            ---在战争传记系统中，在私人商店购买x次道具
+            {type="zj3",value=2,point=50,r={zjbp={{p1=50,index=1}},me={{scost=2,index=2},{p1=6,index=3}}}},
+        },
+        --排行榜列表输出：range=排名区间；pointNeed=领取需要积分；r=奖励；
+        rankList={
+            {range={1,1},pointNeed=3000,r={me={{c0000=50,index=1},{p1=500,index=2},{pcost=1000,index=3}}}},
+            {range={2,2},pointNeed=3000,r={me={{c0000=40,index=1},{p1=400,index=2},{pcost=800,index=3}}}},
+            {range={3,3},pointNeed=3000,r={me={{c0000=30,index=1},{p1=300,index=2},{pcost=600,index=3}}}},
+            {range={4,5},pointNeed=3000,r={me={{c0000=20,index=1},{p1=200,index=2},{pcost=500,index=3}}}},
+            {range={6,10},pointNeed=3000,r={me={{c0000=15,index=1},{p1=100,index=2},{pcost=400,index=3}}}},
+            {range={11,20},pointNeed=3000,r={me={{c0000=10,index=1},{p1=100,index=2},{pcost=300,index=3}}}},
+            {range={21,50},pointNeed=3000,r={me={{c0000=5,index=1},{p1=50,index=2},{pcost=300,index=3}}}},
+            {range={51,100},pointNeed=3000,r={me={{c0000=2,index=1},{p1=50,index=2},{pcost=300,index=3}}}},
+        },
+    },
+}

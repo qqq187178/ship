@@ -1,0 +1,30 @@
+smdaCfg={
+    mrthlb={1},
+    tjlb={},
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本（1=2023年2月）
+        version=1,
+        --开启等级
+        levelLimit=30,
+        --关联活动（"mrthlb"=每日特惠礼包，"tjlb"=团结礼包）
+        active="mrthlb",
+        --累计进度类型（1=累计购买礼包个数，2=累计获得积分数量）
+        pointType=1,
+        --进度道具
+        pointProp={smda={{p2=1,index=1}}},
+        --进度奖励列表输出：index=排序；pointNeed=累计进度需求（当type2=1时，为累计购买宝箱的个数；当type2=2时，为累计获得的积分数量）；showType=前端展示奖励图标（1=每日特惠将领魂魄，2=showPic图标）；rNum=奖励魂魄数量；
+        rewardList={
+            {index=1,pointNeed=1,showType=1,rNum=2},
+            {index=2,pointNeed=3,showType=1,rNum=3},
+            {index=3,pointNeed=4,showType=1,rNum=4},
+            {index=4,pointNeed=6,showType=1,rNum=7},
+            {index=5,pointNeed=8,showType=1,rNum=9},
+            {index=6,pointNeed=11,showType=1,rNum=15},
+            {index=7,pointNeed=15,showType=1,rNum=20},
+        },
+    },
+}

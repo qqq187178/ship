@@ -1,0 +1,29 @@
+nearSearchCfg={
+    targetFocus={
+        --type:1 海盗, 2 玩家基地, 3 玩家矿点
+        {
+            funcId=1,
+            icon="near_icon_rebel.png",
+            cost={
+                icon="near_icon_alliance_donate.png",
+                num={10,12,14,16,18,20,24,28,32,36,40,45,50,55,60,},
+            },
+        },
+        {
+            funcId=2,
+            icon="near_icon_base.png",
+            cost={
+                icon="icon_search_base.png",
+                num={1},
+            },
+        },
+        {
+            funcId=3,
+            icon="near_icon_fleet.png",
+            cost={
+                icon="icon_search_minerals.png",
+                num={1},
+            },
+        },
+    },
+}

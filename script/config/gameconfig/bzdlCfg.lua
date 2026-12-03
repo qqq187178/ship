@@ -1,0 +1,20 @@
+bzdlCfg={
+    cfg1={
+        type=1,
+        _activeCfg=true,
+        --活动显示排序（值越小，排序越靠前，新活动或配置，需要更小的值）
+        sortId=-8,
+        --前端版本（当前只有1个版本）
+        version=1,
+        --开启等级
+        levelLimit=1,
+        --需要充值钻石数
+        chargeGems=1,
+        --列表1输出：days=天数；type=奖励类型（1=N选1奖励，2=全部领取奖励）；banner=奖励内容对应banner（若type类型=1，则选择不同奖励是，banner需要对应切换）；r=全部领取奖励；
+        rewardList={
+            {days=1,type=1,banner={"banner1.png","banner2.png","banner3.png","banner4.png"},r={o={{a10073=20,index=1},{a10053=20,index=2},{a10063=20,index=3},{a10082=20,index=4}}}},
+            {days=2,type=2,banner={"banner5.png"},r={p={{p3404=3,index=1,isflash=1},{p4519=1,index=2,isflash=2},{p30=3,index=3}},u={{gems=200,index=4}}}},
+            {days=3,type=2,banner={"banner5.png"},r={p={{p5956=5,index=2},{p20=5,index=3}},u={{gems=300,index=4}},minister={{mf20=10,index=1,isflash=1}}}},
+        },
+    },
+}
